@@ -186,16 +186,8 @@
     </record>
 
     <record id="action_job_offer" model="ir.actions.act_window">
-        <field name="name">Job Offers (By Country)</field>
+        <field name="name">Job Offers</field>
         <field name="res_model">job.offer</field>
         <field name="view_mode">kanban,tree,form</field>
-    </record>
-
-    <record id="action_job_offer_tunisia" model="ir.actions.act_window">
-        <field name="name">Tunisia &amp; Sfax Jobs</field>
-        <field name="res_model">job.offer</field>
-        <field name="view_mode">kanban,tree,form</field>
-        <field name="domain">[('country', 'ilike', 'Tunisia')]</field>
-        <field name="context">{'group_by': 'city'}</field>
     </record>
 </odoo>

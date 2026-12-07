@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_jobtracker_home" model="ir.actions.client">
+        <field name="name">Home</field>
+        <field name="tag">job_tracker.home_dashboard</field>
+    </record>
+</odoo>

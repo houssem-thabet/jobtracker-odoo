@@ -4,35 +4,35 @@
               name="JobTracker"
               sequence="10"/>
 
+    <menuitem id="menu_jobtracker_home"
+              name="Home"
+              parent="menu_jobtracker_root"
+              action="action_jobtracker_home"
+              sequence="5"/>
+
+    <menuitem id="menu_jobtracker_offers"
+              name="Job Offers"
+              parent="menu_jobtracker_root"
+              action="action_job_offer"
+              sequence="15"/>
+
     <menuitem id="menu_jobtracker_applications"
               name="Applications Pipeline"
               parent="menu_jobtracker_root"
               action="action_job_application"
-              sequence="10"/>
-
-    <menuitem id="menu_jobtracker_offers"
-              name="Offers by Country"
-              parent="menu_jobtracker_root"
-              action="action_job_offer"
-              sequence="20"/>
-
-    <menuitem id="menu_jobtracker_tunisia"
-              name="Tunisia &amp; Sfax Jobs"
-              parent="menu_jobtracker_root"
-              action="action_job_offer_tunisia"
-              sequence="22"/>
+              sequence="25"/>
 
     <menuitem id="menu_jobtracker_import_url"
               name="Import LinkedIn / URL"
               parent="menu_jobtracker_root"
               action="action_job_import_wizard"
-              sequence="25"/>
+              sequence="30"/>
 
     <menuitem id="menu_jobtracker_profiles"
               name="My Profile &amp; Preferences"
               parent="menu_jobtracker_root"
               action="action_job_profile"
-              sequence="30"/>
+              sequence="40"/>
 
     <menuitem id="menu_jobtracker_config"
               name="Configuration"

@@ -256,3 +256,8 @@ class TestJobTracker(TransactionCase):
 
         c3, _ = self.Fetcher._infer_country_and_city("Berlin, Germany")
         self.assertEqual(c3, "Germany")
+
+        dash = self.Profile.get_home_dashboard_data()
+        self.assertIn("tunisia_offers", dash)
+        self.assertIn("sfax_offers", dash)
+        self.assertIn("country_breakdown", dash)

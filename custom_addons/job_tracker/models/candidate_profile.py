@@ -166,3 +166,68 @@ class JobProfile(models.Model):
             "domain": [("profile_id", "=", self.id)],
             "context": {"default_profile_id": self.id},
         }
+
+    @api.model
+    def run_home_fetch(self):
+        profile = self.search([("is_primary", "=", True)], limit=1) or self.search([], limit=1)
+        if not profile:
+            return {"fetched": 0, "created": 0, "demands": 0}
+        return self.env["job.fetcher"].fetch_jobs_for_profile(profile)
+
+    @api.model
+    def get_home_dashboard_data(self):
+        Offer = self.env["job.offer"]
+        App = self.env["job.application"]
+        profile = self.search([("is_primary", "=", True)], limit=1) or self.search([], limit=1)
+
+        all_offers = Offer.search([], order="match_score desc, id desc")
+        tunisia_offers = all_offers.filtered(lambda o: o.country and "tunisia" in o.country.lower())
+        sfax_offers = all_offers.filtered(
+            lambda o: (o.city and "sfax" in o.city.lower()) or (o.location and "sfax" in o.location.lower())
+        )
+        all_apps = App.search([])
+        sent_apps = all_apps.filtered(lambda a: a.state in ("sent", "interview", "offer"))
+
+        avg_match = 0.0
+        if all_offers:
+            avg_match = round(sum(o.match_score for o in all_offers) / len(all_offers), 1)
+
+        country_counts = {}
+        for o in all_offers:
+            c = o.country or "Other"
+            country_counts[c] = country_counts.get(c, 0) + 1
+        # Put Tunisia first if present
+        country_list = sorted(
+            [{"country": k, "count": v} for k, v in country_counts.items()],
+            key=lambda x: (0 if "tunisia" in x["country"].lower() else 1, -x["count"], x["country"]),
+        )
+
+        top_offers = [
+            {
+                "id": o.id,
+                "name": o.name,
+                "company_name": o.company_name,
+                "country": o.country or "Tunisia",
+                "city": o.city or "",
+                "location": o.location or "",
+                "work_mode": o.work_mode,
+                "source": o.source,
+                "match_score": o.match_score,
+                "is_applied": o.is_applied,
+            }
+            for o in all_offers[:6]
+        ]
+
+        return {
+            "profile_id": profile.id if profile else False,
+            "profile_name": profile.name if profile else "Candidate",
+            "target_keywords": profile.target_keywords if profile else "",
+            "total_offers": len(all_offers),
+            "tunisia_offers": len(tunisia_offers),
+            "sfax_offers": len(sfax_offers),
+            "total_demands": len(all_apps),
+            "sent_demands": len(sent_apps),
+            "avg_match": avg_match,
+            "country_breakdown": country_list,
+            "top_offers": top_offers,
+        }
