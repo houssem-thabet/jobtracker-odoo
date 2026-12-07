@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mail_template_job_demand" model="mail.template">
+        <field name="name">JobTracker: Application Demand Email</field>
+        <field name="model_id" ref="job_tracker.model_job_application"/>
+        <field name="subject">Application for {{ object.offer_id.name }} - {{ object.profile_id.name }}</field>
+        <field name="email_from">{{ object.profile_id.email }}</field>
+        <field name="email_to">{{ object.company_email or object.offer_id.company_email }}</field>
+        <field name="report_template_ids" eval="[(4, ref('job_tracker.action_report_job_application'))]"/>
+        <field name="body_html" type="html">
+            <div style="font-family: Arial, sans-serif; font-size: 14px; color: #1E293B; line-height: 1.6;">
+                <p>Hello <strong><t t-out="object.offer_id.company_name"/></strong> Hiring Team,</p>
+                <p style="white-space: pre-line;"><t t-out="object.cover_letter or ''"/></p>
+                <t t-if="object.profile_id.linkedin_url">
+                    <p><strong>LinkedIn:</strong> <t t-out="object.profile_id.linkedin_url"/></p>
+                </t>
+                <t t-if="object.profile_id.portfolio_url">
+                    <p><strong>GitHub / Portfolio:</strong> <t t-out="object.profile_id.portfolio_url"/></p>
+                </t>
+                <p style="color: #64748B; font-size: 12px;">
+                    Sent via JobTracker (Odoo 17) — Profile Match Score: <t t-out="object.match_score"/>%
+                </p>
+            </div>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_job_offer_search" model="ir.ui.view">
+        <field name="name">job.offer.search</field>
+        <field name="model">job.offer</field>
+        <field name="arch" type="xml">
+            <search string="Search Job Offers">
+                <field name="name"/>
+                <field name="company_name"/>
+                <field name="tags_text"/>
+                <field name="location"/>
+                <filter string="High Match (&gt;= 60%)" name="high_match" domain="[('match_score', '&gt;=', 60.0)]"/>
+                <filter string="Remote" name="remote" domain="[('work_mode', '=', 'remote')]"/>
+                <filter string="Not Applied Yet" name="not_applied" domain="[('application_ids', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Source" name="grp_source" context="{'group_by': 'source'}"/>
+                    <filter string="Work Mode" name="grp_mode" context="{'group_by': 'work_mode'}"/>
+                    <filter string="Contract" name="grp_contract" context="{'group_by': 'contract_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_job_offer_tree" model="ir.ui.view">
+        <field name="name">job.offer.tree</field>
+        <field name="model">job.offer</field>
+        <field name="arch" type="xml">
+            <tree string="Discovered Job Offers"
+                  decoration-success="match_score &gt;= 70"
+                  decoration-info="match_score &gt;= 45 and match_score &lt; 70">
+                <field name="name"/>
+                <field name="company_name"/>
+                <field name="location"/>
+                <field name="work_mode" widget="badge"/>
+                <field name="contract_type"/>
+                <field name="source" widget="badge"/>
+                <field name="match_score" widget="progressbar"/>
+                <field name="matched_keywords"/>
+                <field name="is_applied" widget="boolean"/>
+                <button name="action_create_demand" string="Draft Demand" type="object" class="btn-secondary"/>
+                <button name="action_quick_apply" string="Quick Apply" type="object" class="btn-primary"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_job_offer_form" model="ir.ui.view">
+        <field name="name">job.offer.form</field>
+        <field name="model">job.offer</field>
+        <field name="arch" type="xml">
+            <form string="Job Offer">
+                <header>
+                    <button name="action_quick_apply"
+                            string="Quick Apply / Send Demand"
+                            type="object"
+                            class="btn-primary"/>
+                    <button name="action_create_demand"
+                            string="Create Draft Demand"
+                            type="object"
+                            class="btn-secondary"/>
+                    <button name="action_recompute_score"
+                            string="Recompute Match Score"
+                            type="object"
+                            class="btn-secondary"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Job Title (e.g. Odoo Python Developer)"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Company &amp; Offer Details">
+                            <field name="company_name"/>
+                            <field name="company_email" placeholder="hr@company.com"/>
+                            <field name="location"/>
+                            <field name="work_mode"/>
+                            <field name="contract_type"/>
+                            <field name="salary_info"/>
+                            <field name="source"/>
+                            <field name="job_url" widget="url"/>
+                        </group>
+                        <group string="Profile Matching">
+                            <field name="profile_id"/>
+                            <field name="match_score" widget="progressbar"/>
+                            <field name="matched_keywords"/>
+                            <field name="tags_text"/>
+                            <field name="published_date"/>
+                            <field name="is_applied"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Job Description">
+                            <field name="description"/>
+                        </page>
+                        <page string="Demands">
+                            <field name="application_ids" readonly="1">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="state"/>
+                                    <field name="applied_date"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_job_offer" model="ir.actions.act_window">
+        <field name="name">Job Offers</field>
+        <field name="res_model">job.offer</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

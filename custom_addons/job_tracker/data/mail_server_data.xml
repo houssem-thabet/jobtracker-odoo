@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mail_server_mailpit" model="ir.mail_server">
+        <field name="name">Mailpit Local Test SMTP (Docker)</field>
+        <field name="smtp_host">mailpit</field>
+        <field name="smtp_port">1025</field>
+        <field name="smtp_encryption">none</field>
+        <field name="sequence">5</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

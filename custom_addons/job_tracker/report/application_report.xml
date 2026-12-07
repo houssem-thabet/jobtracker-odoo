@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_job_application" model="ir.actions.report">
+        <field name="name">Application Dossier (PDF)</field>
+        <field name="model">job.application</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">job_tracker.report_job_application_doc</field>
+        <field name="report_file">job_tracker.report_job_application_doc</field>
+        <field name="print_report_name">'Application_%s' % (object.offer_id.company_name or 'Offer')</field>
+        <field name="binding_model_id" ref="model_job_application"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_job_application_doc">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 style="color: #4338CA; border-bottom: 2px solid #4338CA; padding-bottom: 6px;">
+                            Job Application &amp; Cover Letter
+                        </h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <strong>Candidate:</strong> <span t-field="doc.profile_id.name"/><br/>
+                                <strong>Email:</strong> <span t-field="doc.profile_id.email"/><br/>
+                                <t t-if="doc.profile_id.phone">
+                                    <strong>Phone:</strong> <span t-field="doc.profile_id.phone"/><br/>
+                                </t>
+                                <t t-if="doc.profile_id.city">
+                                    <strong>Location:</strong> <span t-field="doc.profile_id.city"/>, <span t-field="doc.profile_id.country"/><br/>
+                                </t>
+                                <t t-if="doc.profile_id.linkedin_url">
+                                    <strong>LinkedIn:</strong> <span t-field="doc.profile_id.linkedin_url"/><br/>
+                                </t>
+                            </div>
+                            <div class="col-6 text-end">
+                                <strong>Company:</strong> <span t-field="doc.offer_id.company_name"/><br/>
+                                <strong>Position:</strong> <span t-field="doc.offer_id.name"/><br/>
+                                <strong>Work Mode:</strong> <span t-field="doc.offer_id.work_mode"/><br/>
+                                <strong>Match Score:</strong> <span t-field="doc.match_score"/>%<br/>
+                            </div>
+                        </div>
+
+                        <h4 class="mt-4" style="color: #0D9488;">Matched Technical Skills</h4>
+                        <p>
+                            <span t-esc="doc.offer_id.matched_keywords or doc.profile_id.target_keywords"/>
+                        </p>
+
+                        <h4 class="mt-4" style="color: #0D9488;">Motivation &amp; Demand Letter</h4>
+                        <div style="white-space: pre-line; line-height: 1.6; border: 1px solid #CBD5E1; padding: 14px; border-radius: 6px;">
+                            <t t-esc="doc.cover_letter or doc.profile_id.summary"/>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

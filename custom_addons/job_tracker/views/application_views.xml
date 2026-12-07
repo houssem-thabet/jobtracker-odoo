@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_job_application_kanban" model="ir.ui.view">
+        <field name="name">job.application.kanban</field>
+        <field name="model">job.application</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="company_name"/>
+                <field name="match_score"/>
+                <field name="state"/>
+                <field name="applied_date"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="oe_kanban_details">
+                                <strong class="o_kanban_record_title">
+                                    <field name="name"/>
+                                </strong>
+                                <div>
+                                    <span>Match: <strong><field name="match_score"/>%</strong></span>
+                                </div>
+                                <div class="text-muted" t-if="record.applied_date.raw_value">
+                                    Sent: <field name="applied_date"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_job_application_tree" model="ir.ui.view">
+        <field name="name">job.application.tree</field>
+        <field name="model">job.application</field>
+        <field name="arch" type="xml">
+            <tree string="Application Demands"
+                  decoration-success="state == 'offer'"
+                  decoration-info="state == 'sent' or state == 'interview'"
+                  decoration-muted="state == 'rejected'">
+                <field name="name"/>
+                <field name="profile_id"/>
+                <field name="company_name"/>
+                <field name="company_email"/>
+                <field name="match_score" widget="progressbar"/>
+                <field name="state" widget="badge"/>
+                <field name="applied_date"/>
+                <button name="action_send_demand"
+                        string="Send Email"
+                        type="object"
+                        class="btn-primary"
+                        invisible="state not in ('matched', 'draft')"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_job_application_form" model="ir.ui.view">
+        <field name="name">job.application.form</field>
+        <field name="model">job.application</field>
+        <field name="arch" type="xml">
+            <form string="Job Application Demand">
+                <header>
+                    <button name="action_send_demand"
+                            string="Send Application Email"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state not in ('matched', 'draft')"/>
+                    <button name="action_mark_interview"
+                            string="Mark Interview"
+                            type="object"
+                            class="btn-secondary"
+                            invisible="state != 'sent'"/>
+                    <button name="action_mark_offer"
+                            string="Offer Received"
+                            type="object"
+                            class="btn-success"
+                            invisible="state not in ('sent', 'interview')"/>
+                    <button name="action_mark_rejected"
+                            string="Mark Rejected"
+                            type="object"
+                            invisible="state in ('offer', 'rejected')"/>
+                    <button name="action_move_draft"
+                            string="Reset to Draft"
+                            type="object"
+                            invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="matched,draft,sent,interview,offer"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Application Target">
+                            <field name="profile_id"/>
+                            <field name="offer_id"/>
+                            <field name="company_name"/>
+                            <field name="company_email" placeholder="hr@company.com"/>
+                            <field name="job_url" widget="url"/>
+                        </group>
+                        <group string="Tracking">
+                            <field name="match_score" widget="progressbar"/>
+                            <field name="applied_date"/>
+                            <field name="interview_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Cover Letter / Demand">
+                            <field name="cover_letter"/>
+                        </page>
+                        <page string="Interview Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_job_application_graph" model="ir.ui.view">
+        <field name="name">job.application.graph</field>
+        <field name="model">job.application</field>
+        <field name="arch" type="xml">
+            <graph string="Applications by Stage" type="bar">
+                <field name="state"/>
+                <field name="match_score" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_job_application_pivot" model="ir.ui.view">
+        <field name="name">job.application.pivot</field>
+        <field name="model">job.application</field>
+        <field name="arch" type="xml">
+            <pivot string="Application Analytics">
+                <field name="state" type="row"/>
+                <field name="company_name" type="col"/>
+                <field name="match_score" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_job_application" model="ir.actions.act_window">
+        <field name="name">Application Pipeline</field>
+        <field name="res_model">job.application</field>
+        <field name="view_mode">kanban,tree,form,graph,pivot</field>
+    </record>
+</odoo>

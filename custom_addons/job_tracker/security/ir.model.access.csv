@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_job_skill_user,job.skill.user,model_job_skill,base.group_user,1,1,1,1
+access_job_profile_user,job.profile.user,model_job_profile,base.group_user,1,1,1,1
+access_job_offer_user,job.offer.user,model_job_offer,base.group_user,1,1,1,1
+access_job_application_user,job.application.user,model_job_application,base.group_user,1,1,1,1
+access_job_fetcher_user,job.fetcher.user,model_job_fetcher,base.group_user,1,1,1,1

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_jobtracker_root"
+              name="JobTracker"
+              sequence="10"/>
+
+    <menuitem id="menu_jobtracker_applications"
+              name="Applications Pipeline"
+              parent="menu_jobtracker_root"
+              action="action_job_application"
+              sequence="10"/>
+
+    <menuitem id="menu_jobtracker_offers"
+              name="Job Offers"
+              parent="menu_jobtracker_root"
+              action="action_job_offer"
+              sequence="20"/>
+
+    <menuitem id="menu_jobtracker_profiles"
+              name="My Profile &amp; Preferences"
+              parent="menu_jobtracker_root"
+              action="action_job_profile"
+              sequence="30"/>
+
+    <menuitem id="menu_jobtracker_config"
+              name="Configuration"
+              parent="menu_jobtracker_root"
+              sequence="90"/>
+
+    <menuitem id="menu_jobtracker_skills"
+              name="Technical Skills"
+              parent="menu_jobtracker_config"
+              action="action_job_skill"
+              sequence="10"/>
+</odoo>
