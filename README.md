@@ -1,50 +1,41 @@
-# JobTracker — Smart Job Finder & Auto-Apply (Odoo 17 + Docker Compose + PyCharm)
+# JobTracker — Smart Job Finder & Auto-Apply (Odoo 17 + Docker Compose)
 
-Full Odoo 17 module (`job_tracker`) designed to manage candidate job preferences, discover live matching job offers (Remotive, Arbeitnow, optional RapidAPI JSearch for LinkedIn/Indeed, or manual LinkedIn URLs), compute deterministic match scores (`0–100%`), generate PDF application dossiers (QWeb), and send application emails (tested safely via Mailpit).
+![Odoo](https://img.shields.io/badge/Odoo-17.0-714B67?logo=odoo&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+
+Full **Odoo 17** module (`job_tracker`) built for PyCharm + Docker Compose that discovers matching job opportunities, scores them (`0–100%`) against candidate preferences, imports LinkedIn/webpage job URLs, generates QWeb PDF application dossiers, schedules 7-day follow-up activities, and sends application emails (tested safely via Mailpit).
 
 ---
 
-## Project Structure
+## Key Features (v1.1)
 
-```text
-jobtracker/
-├── docker-compose.yml               # Odoo 17 + PostgreSQL 16 + Mailpit
-├── config/odoo.conf                 # Odoo config mounting ./custom_addons
-├── requirements-dev.txt             # Optional local PyCharm dev hints
-└── custom_addons/job_tracker/       # Odoo 17 Addon
-    ├── __manifest__.py
-    ├── security/ir.model.access.csv
-    ├── data/
-    │   ├── mail_server_data.xml     # Auto-configures Mailpit SMTP (mailpit:1025)
-    │   ├── mail_template.xml        # Application email template + PDF dossier
-    │   ├── cron_jobs.xml            # Auto-fetch every 6 hours
-    │   └── demo_data.xml            # Seed skills, profile & 2 sample offers
-    ├── models/
-    │   ├── candidate_profile.py     # job.profile & job.skill
-    │   ├── job_offer.py             # job.offer & quick-apply
-    │   ├── job_application.py       # job.application pipeline + email sender
-    │   └── job_fetcher.py           # Remotive / Arbeitnow / JSearch + 0-100 scorer
-    ├── views/                       # Odoo 17 Tree, Form, Kanban, Graph, Pivot, Search
-    └── report/application_report.xml
-```
+- **Candidate Profile & Preferences (`job.profile`, `job.skill`):** Target keywords, skill tags, work mode, contract preference, PDF CV upload, and auto-demand threshold.
+- **Live Job Discovery (`job.fetcher`):** Pulls live offers from **Remotive** & **Arbeitnow** (zero API key) + optional **RapidAPI JSearch** (LinkedIn/Indeed) via button or 6-hour Odoo Cron.
+- **LinkedIn / Job URL Importer (`job.import.wizard`):** Paste any LinkedIn or careers page URL; parses JSON-LD `JobPosting` / OpenGraph metadata and auto-scores the offer.
+- **Demand Sender & Pipeline (`job.application`):** Kanban (`Matched → Draft → Sent → Interview → Offer → Rejected`), Chatter, Graph & Pivot analytics, QWeb PDF Application Dossier, 1-click email with attached CV, and automated **7-day follow-up activities**.
+- **Automated Testing & CI:** 8 `TransactionCase` unit tests (`tests/test_job_tracker.py`) + GitHub Actions CI workflow (`.github/workflows/ci.yml`).
 
 ---
 
 ## Quick Start in PyCharm
 
-1. Open the `jobtracker/` folder in **PyCharm**.
-2. Make sure **Docker Desktop** is running, then run in PyCharm Terminal:
+1. Open `jobtracker/` in **PyCharm** with **Docker Desktop** running:
    ```bash
    docker compose up -d
    ```
-3. Open **Odoo** at `http://localhost:8069`:
-   - Create database: `jobtracker_db` (Master Password: `admin`).
-   - Go to **Settings → Activate the developer mode**.
-   - Go to **Apps → Update Apps List** → search **JobTracker** → click **Activate**.
-4. Open **Mailpit** at `http://localhost:8025` to inspect every sent application email + attached PDFs.
+2. Open **Odoo** (`http://localhost:8069`) → create DB `jobtracker_db` (Master Password: `admin`).
+3. Enable **Developer Mode** in Settings → **Apps → Update Apps List** → install **JobTracker**.
+4. Open **Mailpit** (`http://localhost:8025`) to inspect sent application emails and attached PDFs.
 
 ### Reload After Editing Code in PyCharm
 ```bash
 docker compose exec odoo odoo -c /etc/odoo/odoo.conf -d jobtracker_db -u job_tracker --stop-after-init
 docker compose restart odoo
+```
+
+### Run All 8 Automated Unit Tests
+```bash
+docker compose exec odoo odoo -c /etc/odoo/odoo.conf -d jobtracker_db -u job_tracker --test-tags /job_tracker --stop-after-init
 ```

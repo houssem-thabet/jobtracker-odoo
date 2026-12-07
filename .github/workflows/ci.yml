@@ -1,0 +1,58 @@
+name: JobTracker Odoo 17 CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: postgres
+          POSTGRES_USER: odoo
+          POSTGRES_PASSWORD: odoo
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Python, XML & Security CSV
+        run: |
+          python3 -c "
+          import ast, csv, os, xml.etree.ElementTree as ET
+          for d, _, fs in os.walk('custom_addons'):
+              for fn in fs:
+                  p = os.path.join(d, fn)
+                  if fn.endswith('.py'):
+                      ast.parse(open(p).read(), filename=p)
+                  elif fn.endswith('.xml'):
+                      ET.parse(p)
+                  elif fn.endswith('.csv'):
+                      rows = list(csv.reader(open(p)))
+                      assert len(rows) >= 2 and len(rows[0]) == 8
+          print('Static checks passed!')
+          "
+
+      - name: Run Odoo 17 Unit Tests
+        run: |
+          docker run --rm \
+            --network host \
+            -v "${{ github.workspace }}/custom_addons:/mnt/extra-addons" \
+            -e HOST=127.0.0.1 -e PORT=5432 -e USER=odoo -e PASSWORD=odoo \
+            odoo:17.0 \
+            odoo --db_host=127.0.0.1 --db_port=5432 --db_user=odoo --db_password=odoo \
+            --addons-path=/usr/lib/python3/dist-packages/odoo/addons,/mnt/extra-addons \
+            -d jobtracker_ci -i job_tracker --test-tags /job_tracker --stop-after-init --without-demo=all

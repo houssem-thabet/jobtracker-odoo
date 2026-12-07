@@ -4,3 +4,4 @@ access_job_profile_user,job.profile.user,model_job_profile,base.group_user,1,1,1
 access_job_offer_user,job.offer.user,model_job_offer,base.group_user,1,1,1,1
 access_job_application_user,job.application.user,model_job_application,base.group_user,1,1,1,1
 access_job_fetcher_user,job.fetcher.user,model_job_fetcher,base.group_user,1,1,1,1
+access_job_import_wizard_user,job.import.wizard.user,model_job_import_wizard,base.group_user,1,1,1,1

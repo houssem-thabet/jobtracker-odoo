@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_job_import_wizard_form" model="ir.ui.view">
+        <field name="name">job.import.wizard.form</field>
+        <field name="model">job.import.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Import Job Offer from LinkedIn / URL">
+                <group>
+                    <field name="job_url" widget="url"/>
+                    <field name="profile_id"/>
+                </group>
+                <group string="Optional Overrides (if site blocks scraping)">
+                    <group>
+                        <field name="fallback_title" placeholder="e.g. Odoo Python Developer"/>
+                        <field name="fallback_company" placeholder="e.g. Acme Tech"/>
+                        <field name="company_email" placeholder="hr@company.com"/>
+                    </group>
+                    <group>
+                        <field name="work_mode"/>
+                        <field name="contract_type"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_import_offer"
+                            string="Import &amp; Score Offer"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_job_import_wizard" model="ir.actions.act_window">
+        <field name="name">Import from LinkedIn / URL</field>
+        <field name="res_model">job.import.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

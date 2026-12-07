@@ -10,4 +10,15 @@
         <field name="numbercall">-1</field>
         <field name="active" eval="True"/>
     </record>
+
+    <record id="ir_cron_jobtracker_followup" model="ir.cron">
+        <field name="name">JobTracker: Schedule 7-Day Application Follow-Ups</field>
+        <field name="model_id" ref="model_job_application"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_schedule_followups(days=7)</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="active" eval="True"/>
+    </record>
 </odoo>

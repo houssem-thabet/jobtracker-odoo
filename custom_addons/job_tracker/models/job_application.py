@@ -1,3 +1,4 @@
+from datetime import timedelta
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
@@ -146,3 +147,32 @@ class JobApplication(models.Model):
                     f"(Match Score: {rec.match_score:.1f}%)."
                 )
             )
+
+    @api.model
+    def cron_schedule_followups(self, days=7):
+        """Schedule a follow-up activity for applications still in 'sent' state after N days."""
+        cutoff = fields.Datetime.now() - timedelta(days=days)
+        stale_apps = self.search(
+            [
+                ("state", "=", "sent"),
+                ("applied_date", "!=", False),
+                ("applied_date", "<=", cutoff),
+            ]
+        )
+        created = 0
+        for app in stale_apps:
+            existing = app.activity_ids.filtered(
+                lambda a: a.summary and "Follow up" in a.summary
+            )
+            if not existing:
+                app.activity_schedule(
+                    "mail.mail_activity_data_todo",
+                    summary=f"Follow up with {app.company_name}",
+                    note=(
+                        f"Your application for <b>{app.offer_id.name}</b> was sent "
+                        f"over {days} days ago. Consider sending a polite follow-up email or LinkedIn message."
+                    ),
+                    date_deadline=fields.Date.today(),
+                )
+                created += 1
+        return created
