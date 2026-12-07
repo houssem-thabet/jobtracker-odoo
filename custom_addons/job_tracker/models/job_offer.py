@@ -15,7 +15,7 @@ class JobOffer(models.Model):
     )
     location = fields.Char(string="Location", default="Remote")
     city = fields.Char(string="City", index=True)
-    country = fields.Char(string="Country", default="Tunisia", index=True)
+    country = fields.Char(string="Country", index=True)
     work_mode = fields.Selection(
         [
             ("remote", "Remote"),
@@ -71,6 +71,16 @@ class JobOffer(models.Model):
         "job.application", "offer_id", string="Applications"
     )
     is_applied = fields.Boolean(string="Demand Created", compute="_compute_is_applied")
+
+    @api.model
+    def _fix_legacy_offer_countries(self):
+        """Re-infer country & city for previously fetched API offers that got default 'Tunisia'."""
+        fetcher = self.env["job.fetcher"]
+        api_offers = self.search([("source", "in", ["remotive", "arbeitnow", "jsearch"])])
+        for rec in api_offers:
+            country, city = fetcher._infer_country_and_city(rec.location)
+            if country != rec.country or (city and city != rec.city):
+                rec.write({"country": country, "city": city or rec.city})
 
     @api.depends("application_ids", "application_ids.state")
     def _compute_is_applied(self):

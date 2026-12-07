@@ -2,6 +2,7 @@
 <odoo>
     <menuitem id="menu_jobtracker_root"
               name="JobTracker"
+              web_icon="job_tracker,static/description/icon.png"
               sequence="10"/>
 
     <menuitem id="menu_jobtracker_home"

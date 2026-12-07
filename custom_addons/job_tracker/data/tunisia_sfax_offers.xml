@@ -276,4 +276,6 @@
         <field name="match_score">50.0</field>
         <field name="matched_keywords">REST, SQL</field>
     </record>
+
+    <function model="job.offer" name="_fix_legacy_offer_countries"/>
 </odoo>

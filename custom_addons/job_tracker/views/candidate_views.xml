@@ -22,7 +22,7 @@
         <field name="name">job.profile.form</field>
         <field name="model">job.profile</field>
         <field name="arch" type="xml">
-            <form string="Candidate Profile &amp; Preferences">
+            <form string="Candidate Profile &amp; Preferences" class="jt-form-page">
                 <header>
                     <button name="action_fetch_matching_jobs"
                             string="Fetch Matching Jobs Now"

@@ -99,7 +99,7 @@
         <field name="name">job.application.form</field>
         <field name="model">job.application</field>
         <field name="arch" type="xml">
-            <form string="Job Application Demand">
+            <form string="Job Application Demand" class="jt-form-page">
                 <header>
                     <button name="action_send_demand"
                             string="Send Application Email"

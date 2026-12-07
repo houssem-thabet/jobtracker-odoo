@@ -25,6 +25,11 @@
                     <filter string="Work Mode" name="grp_mode" context="{'group_by': 'work_mode'}"/>
                     <filter string="Contract" name="grp_contract" context="{'group_by': 'contract_type'}"/>
                 </group>
+                <searchpanel>
+                    <field name="work_mode" string="Work Mode" icon="fa-laptop" enable_counters="1"/>
+                    <field name="contract_type" string="Contract" icon="fa-file-text-o" enable_counters="1"/>
+                    <field name="source" string="Source" icon="fa-plug" enable_counters="1"/>
+                </searchpanel>
             </search>
         </field>
     </record>
@@ -33,7 +38,7 @@
         <field name="name">job.offer.kanban</field>
         <field name="model">job.offer</field>
         <field name="arch" type="xml">
-            <kanban default_group_by="country" class="o_kanban_small_column jt-offer-board">
+            <kanban class="jt-offer-board">
                 <field name="name"/>
                 <field name="company_name"/>
                 <field name="country"/>
@@ -56,12 +61,13 @@
                                     <div>
                                         <div class="jt-org-name"><field name="company_name"/></div>
                                         <div class="jt-org-loc">
+                                            <i class="fa fa-map-marker me-1"/>
                                             <t t-if="record.city.raw_value"><field name="city"/>, </t>
                                             <field name="country"/>
                                         </div>
                                     </div>
                                 </div>
-                                <span class="jt-score-tag">
+                                <span t-attf-class="jt-score-tag #{record.match_score.raw_value &gt;= 70 ? 'jt-score-high' : (record.match_score.raw_value &gt;= 45 ? 'jt-score-mid' : 'jt-score-low')}">
                                     <field name="match_score"/>%
                                 </span>
                             </div>
@@ -71,7 +77,8 @@
                             </div>
 
                             <div class="jt-score-track">
-                                <div class="jt-score-fill" t-attf-style="width: #{record.match_score.raw_value}%;"/>
+                                <div t-attf-class="jt-score-fill #{record.match_score.raw_value &gt;= 70 ? 'jt-fill-high' : (record.match_score.raw_value &gt;= 45 ? 'jt-fill-mid' : 'jt-fill-low')}"
+                                     t-attf-style="width: #{record.match_score.raw_value}%;"/>
                             </div>
 
                             <div class="jt-job-chips">
@@ -81,19 +88,22 @@
                             </div>
 
                             <div class="jt-job-skills" t-if="record.matched_keywords.raw_value">
-                                <field name="matched_keywords"/>
+                                <i class="fa fa-tags me-1 text-primary"/> <field name="matched_keywords"/>
+                            </div>
+                            <div class="jt-job-skills text-muted" t-else="">
+                                Click to view full description
                             </div>
 
                             <div class="jt-job-bottom">
                                 <span t-if="record.is_applied.raw_value" class="jt-applied-note">
-                                    <i class="fa fa-check-circle me-1"/> Applied
+                                    <i class="fa fa-check-circle me-1"/> Demand Sent
                                 </span>
                                 <span t-else="" class="text-muted small">Open position</span>
 
                                 <button name="action_quick_apply"
                                         type="object"
-                                        class="btn btn-sm btn-outline-primary jt-apply-btn">
-                                    Apply
+                                        class="btn btn-sm btn-primary jt-apply-btn">
+                                    <i class="fa fa-paper-plane-o me-1"/> Apply
                                 </button>
                             </div>
                         </div>
@@ -130,7 +140,7 @@
         <field name="name">job.offer.form</field>
         <field name="model">job.offer</field>
         <field name="arch" type="xml">
-            <form string="Job Offer">
+            <form string="Job Offer" class="jt-form-page">
                 <header>
                     <button name="action_quick_apply"
                             string="Quick Apply / Send Demand"

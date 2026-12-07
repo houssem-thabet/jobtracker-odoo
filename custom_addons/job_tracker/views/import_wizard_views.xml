@@ -4,7 +4,10 @@
         <field name="name">job.import.wizard.form</field>
         <field name="model">job.import.wizard</field>
         <field name="arch" type="xml">
-            <form string="Import Job Offer from LinkedIn / URL">
+            <form string="Import Job Offer from LinkedIn / URL" class="jt-form-page">
+                <div class="jt-section-banner">
+                    Paste any <strong>LinkedIn, Keejob, Tanitjobs</strong>, or company career link below. JobTracker extracts the role details automatically and scores it against your profile.
+                </div>
                 <group>
                     <field name="job_url" widget="url"/>
                     <field name="profile_id"/>

@@ -47,12 +47,22 @@ class JobFetcher(models.TransientModel):
         if any(k in lower for k in ["worldwide", "anywhere", "global", "remote only"]) or not lower or lower == "remote":
             return "Worldwide (Remote)", ""
         country_map = {
-            "germany": "Germany", "deutschland": "Germany", "berlin": "Germany", "munich": "Germany",
-            "france": "France", "paris": "France", "lyon": "France",
+            "germany": "Germany", "deutschland": "Germany", "berlin": "Germany",
+            "munich": "Germany", "münchen": "Germany", "hamburg": "Germany",
+            "frankfurt": "Germany", "cologne": "Germany", "köln": "Germany",
+            "stuttgart": "Germany", "düsseldorf": "Germany", "leipzig": "Germany",
+            "dortmund": "Germany", "essen": "Germany", "bremen": "Germany",
+            "karlsruhe": "Germany", "bonn": "Germany", "mannheim": "Germany",
+            "france": "France", "paris": "France", "lyon": "France", "marseille": "France",
+            "toulouse": "France", "bordeaux": "France", "lille": "France",
             "uk": "United Kingdom", "united kingdom": "United Kingdom", "london": "United Kingdom",
             "usa": "United States", "united states": "United States", "us only": "United States",
             "canada": "Canada", "europe": "Europe", "emea": "Europe",
-            "spain": "Spain", "netherlands": "Netherlands", "belgium": "Belgium", "switzerland": "Switzerland",
+            "austria": "Austria", "vienna": "Austria", "wien": "Austria",
+            "spain": "Spain", "madrid": "Spain", "barcelona": "Spain",
+            "netherlands": "Netherlands", "amsterdam": "Netherlands", "rotterdam": "Netherlands",
+            "belgium": "Belgium", "brussels": "Belgium",
+            "switzerland": "Switzerland", "zurich": "Switzerland", "zürich": "Switzerland", "geneva": "Switzerland",
         }
         for key, cname in country_map.items():
             if key in lower:
