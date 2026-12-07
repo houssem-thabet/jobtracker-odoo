@@ -32,6 +32,36 @@ class JobFetcher(models.TransientModel):
             return "freelance"
         return "full_time"
 
+    def _infer_country_and_city(self, location_str):
+        loc = (location_str or "").strip()
+        lower = loc.lower()
+        tn_cities = [
+            "sfax", "tunis", "sousse", "ariana", "monastir",
+            "nabeul", "gabes", "gabès", "bizerte", "ben arous", "manouba", "la soukra",
+        ]
+        for c in tn_cities:
+            if c in lower:
+                return "Tunisia", c.title()
+        if "tunisia" in lower or "tunisie" in lower:
+            return "Tunisia", ""
+        if any(k in lower for k in ["worldwide", "anywhere", "global", "remote only"]) or not lower or lower == "remote":
+            return "Worldwide (Remote)", ""
+        country_map = {
+            "germany": "Germany", "deutschland": "Germany", "berlin": "Germany", "munich": "Germany",
+            "france": "France", "paris": "France", "lyon": "France",
+            "uk": "United Kingdom", "united kingdom": "United Kingdom", "london": "United Kingdom",
+            "usa": "United States", "united states": "United States", "us only": "United States",
+            "canada": "Canada", "europe": "Europe", "emea": "Europe",
+            "spain": "Spain", "netherlands": "Netherlands", "belgium": "Belgium", "switzerland": "Switzerland",
+        }
+        for key, cname in country_map.items():
+            if key in lower:
+                return cname, ""
+        # Fallback: take last comma segment if it looks like a country
+        if "," in loc:
+            return loc.split(",")[-1].strip()[:60], loc.split(",")[0].strip()[:60]
+        return loc[:60] or "Other", ""
+
     def compute_match_score(self, profile, offer_vals_or_rec):
         """Deterministic 100-point matching engine (Skills/Keywords 65, Mode 20, Contract 15)."""
         if isinstance(offer_vals_or_rec, dict):
@@ -96,13 +126,17 @@ class JobFetcher(models.TransientModel):
                 for job in resp.json().get("jobs", []):
                     tags = ", ".join(job.get("tags", [])[:8])
                     desc = self._clean_html(job.get("description"))
+                    loc = job.get("candidate_required_location") or "Worldwide Remote"
+                    country, city = self._infer_country_and_city(loc)
                     items.append(
                         {
                             "external_ref": f"remotive-{job.get('id')}",
                             "name": job.get("title") or "Untitled Role",
                             "company_name": job.get("company_name") or "Unknown Company",
                             "company_email": "",
-                            "location": job.get("candidate_required_location") or "Worldwide Remote",
+                            "location": loc,
+                            "city": city,
+                            "country": country,
                             "work_mode": "remote",
                             "contract_type": self._infer_contract(
                                 f"{job.get('job_type', '')} {job.get('title', '')}"
@@ -130,13 +164,17 @@ class JobFetcher(models.TransientModel):
                     tags = ", ".join(job.get("tags", [])[:8])
                     desc = self._clean_html(job.get("description"))
                     is_remote = bool(job.get("remote"))
+                    loc = job.get("location") or ("Remote" if is_remote else "Europe")
+                    country, city = self._infer_country_and_city(loc)
                     items.append(
                         {
                             "external_ref": f"arbeitnow-{job.get('slug')}",
                             "name": job.get("title") or "Untitled Role",
                             "company_name": job.get("company_name") or "Unknown Company",
                             "company_email": "",
-                            "location": job.get("location") or ("Remote" if is_remote else "Europe"),
+                            "location": loc,
+                            "city": city,
+                            "country": country,
                             "work_mode": self._infer_work_mode(desc, remote_flag=is_remote),
                             "contract_type": self._infer_contract(
                                 f"{job.get('title', '')} {' '.join(job.get('job_types', []))}"
@@ -173,6 +211,7 @@ class JobFetcher(models.TransientModel):
                     loc = ", ".join(
                         p for p in [job.get("job_city"), job.get("job_country")] if p
                     ) or "N/A"
+                    country, city = self._infer_country_and_city(loc)
                     items.append(
                         {
                             "external_ref": f"jsearch-{job.get('job_id')}",
@@ -180,6 +219,8 @@ class JobFetcher(models.TransientModel):
                             "company_name": job.get("employer_name") or "Unknown Company",
                             "company_email": "",
                             "location": loc,
+                            "city": city or (job.get("job_city") or ""),
+                            "country": country,
                             "work_mode": self._infer_work_mode(desc, remote_flag=is_remote),
                             "contract_type": self._infer_contract(
                                 f"{job.get('job_title', '')} {job.get('job_employment_type', '')}"

@@ -7,13 +7,20 @@
             <search string="Search Job Offers">
                 <field name="name"/>
                 <field name="company_name"/>
+                <field name="country"/>
+                <field name="city"/>
                 <field name="tags_text"/>
                 <field name="location"/>
+                <filter string="Tunisia" name="tunisia" domain="[('country', 'ilike', 'Tunisia')]"/>
+                <filter string="Sfax" name="sfax" domain="['|', ('city', 'ilike', 'Sfax'), ('location', 'ilike', 'Sfax')]"/>
+                <separator/>
                 <filter string="Top Matches (&gt;= 70%)" name="top_match" domain="[('match_score', '&gt;=', 70.0)]"/>
                 <filter string="Good Matches (&gt;= 45%)" name="good_match" domain="[('match_score', '&gt;=', 45.0)]"/>
                 <filter string="Remote" name="remote" domain="[('work_mode', '=', 'remote')]"/>
                 <filter string="Not Applied Yet" name="not_applied" domain="[('application_ids', '=', False)]"/>
                 <group expand="0" string="Group By">
+                    <filter string="Country" name="grp_country" context="{'group_by': 'country'}"/>
+                    <filter string="City" name="grp_city" context="{'group_by': 'city'}"/>
                     <filter string="Source" name="grp_source" context="{'group_by': 'source'}"/>
                     <filter string="Work Mode" name="grp_mode" context="{'group_by': 'work_mode'}"/>
                     <filter string="Contract" name="grp_contract" context="{'group_by': 'contract_type'}"/>
@@ -26,9 +33,11 @@
         <field name="name">job.offer.kanban</field>
         <field name="model">job.offer</field>
         <field name="arch" type="xml">
-            <kanban class="o_kanban_mobile">
+            <kanban default_group_by="country" class="o_kanban_small_column">
                 <field name="name"/>
                 <field name="company_name"/>
+                <field name="country"/>
+                <field name="city"/>
                 <field name="location"/>
                 <field name="work_mode"/>
                 <field name="contract_type"/>
@@ -53,7 +62,8 @@
                             </strong>
 
                             <div class="jt-meta-row">
-                                <i class="fa fa-map-marker me-1"/> <field name="location"/>
+                                <i class="fa fa-globe me-1"/> <strong><field name="country"/></strong>
+                                <t t-if="record.city.raw_value"> — <field name="city"/></t>
                                 <span class="mx-1">•</span>
                                 <field name="work_mode"/>
                                 <span class="mx-1">•</span>
@@ -92,7 +102,8 @@
                   decoration-info="match_score &gt;= 45 and match_score &lt; 70">
                 <field name="name"/>
                 <field name="company_name"/>
-                <field name="location"/>
+                <field name="country"/>
+                <field name="city"/>
                 <field name="work_mode" widget="badge"/>
                 <field name="contract_type"/>
                 <field name="source" widget="badge"/>
@@ -137,6 +148,8 @@
                         <group string="Company &amp; Offer Details">
                             <field name="company_name"/>
                             <field name="company_email" widget="email" placeholder="hr@company.com"/>
+                            <field name="country"/>
+                            <field name="city"/>
                             <field name="location"/>
                             <field name="work_mode"/>
                             <field name="contract_type"/>
@@ -173,8 +186,16 @@
     </record>
 
     <record id="action_job_offer" model="ir.actions.act_window">
-        <field name="name">Job Offers</field>
+        <field name="name">Job Offers (By Country)</field>
         <field name="res_model">job.offer</field>
         <field name="view_mode">kanban,tree,form</field>
+    </record>
+
+    <record id="action_job_offer_tunisia" model="ir.actions.act_window">
+        <field name="name">Tunisia &amp; Sfax Jobs</field>
+        <field name="res_model">job.offer</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="domain">[('country', 'ilike', 'Tunisia')]</field>
+        <field name="context">{'group_by': 'city'}</field>
     </record>
 </odoo>

@@ -1,6 +1,6 @@
 {
     "name": "JobTracker - Smart Job Finder & Auto-Apply",
-    "version": "17.0.1.2.0",
+    "version": "17.0.1.3.0",
     "category": "Human Resources/Recruitment",
     "summary": "Discover matching jobs from public APIs & LinkedIn URLs, score them against your profile, and send application demands.",
     "description": """
@@ -23,6 +23,7 @@ JobTracker (Odoo 17)
         "data/mail_template.xml",
         "data/cron_jobs.xml",
         "data/demo_data.xml",
+        "data/tunisia_sfax_offers.xml",
         "views/candidate_views.xml",
         "views/job_offer_views.xml",
         "views/application_views.xml",

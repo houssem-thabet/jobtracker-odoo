@@ -14,6 +14,8 @@ class JobOffer(models.Model):
         help="Used when sending an application demand email directly from Odoo.",
     )
     location = fields.Char(string="Location", default="Remote")
+    city = fields.Char(string="City", index=True)
+    country = fields.Char(string="Country", default="Tunisia", index=True)
     work_mode = fields.Selection(
         [
             ("remote", "Remote"),
@@ -40,7 +42,9 @@ class JobOffer(models.Model):
             ("remotive", "Remotive API"),
             ("arbeitnow", "Arbeitnow API"),
             ("jsearch", "JSearch (LinkedIn/Indeed)"),
-            ("linkedin", "LinkedIn URL"),
+            ("linkedin", "LinkedIn"),
+            ("keejob", "Keejob (Tunisia)"),
+            ("tanitjobs", "Tanitjobs (Tunisia)"),
             ("manual", "Manual Entry"),
         ],
         string="Source",

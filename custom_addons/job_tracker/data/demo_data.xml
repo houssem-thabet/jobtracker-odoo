@@ -34,6 +34,8 @@
         <field name="company_name">SfaxTech Digital</field>
         <field name="company_email">hr@sfaxtech-demo.tn</field>
         <field name="location">Remote / Sfax</field>
+        <field name="city">Sfax</field>
+        <field name="country">Tunisia</field>
         <field name="work_mode">remote</field>
         <field name="contract_type">full_time</field>
         <field name="source">linkedin</field>
@@ -51,6 +53,8 @@
         <field name="company_name">Carthage Cloud Systems</field>
         <field name="company_email">careers@carthagecloud-demo.tn</field>
         <field name="location">Tunis (Hybrid)</field>
+        <field name="city">Tunis</field>
+        <field name="country">Tunisia</field>
         <field name="work_mode">hybrid</field>
         <field name="contract_type">full_time</field>
         <field name="source">linkedin</field>

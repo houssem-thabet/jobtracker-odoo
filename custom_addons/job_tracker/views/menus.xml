@@ -11,10 +11,16 @@
               sequence="10"/>
 
     <menuitem id="menu_jobtracker_offers"
-              name="Job Offers"
+              name="Offers by Country"
               parent="menu_jobtracker_root"
               action="action_job_offer"
               sequence="20"/>
+
+    <menuitem id="menu_jobtracker_tunisia"
+              name="Tunisia &amp; Sfax Jobs"
+              parent="menu_jobtracker_root"
+              action="action_job_offer_tunisia"
+              sequence="22"/>
 
     <menuitem id="menu_jobtracker_import_url"
               name="Import LinkedIn / URL"

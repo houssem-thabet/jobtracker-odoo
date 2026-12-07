@@ -174,6 +174,8 @@ class JobImportWizard(models.TransientModel):
         title = self.fallback_title or meta["title"] or "Imported Job Opportunity"
         company = self.fallback_company or meta["company"] or "Target Company"
         location = meta["location"] or ("Remote" if self.work_mode == "remote" else "")
+        fetcher = self.env["job.fetcher"]
+        country, city = fetcher._infer_country_and_city(location)
         source = "linkedin" if "linkedin.com" in url.lower() else "manual"
 
         offer_vals = {
@@ -181,6 +183,8 @@ class JobImportWizard(models.TransientModel):
             "company_name": company[:120],
             "company_email": self.company_email or "",
             "location": location,
+            "city": city,
+            "country": country,
             "work_mode": self.work_mode,
             "contract_type": self.contract_type,
             "source": source,
@@ -190,7 +194,7 @@ class JobImportWizard(models.TransientModel):
             "profile_id": self.profile_id.id,
         }
 
-        score, matched = self.env["job.fetcher"].compute_match_score(
+        score, matched = fetcher.compute_match_score(
             self.profile_id, offer_vals
         )
         offer_vals.update(

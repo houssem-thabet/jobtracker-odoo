@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Live Tunisia & Sfax IT / Software / ERP / DevOps Offers (2026) -->
+    <!-- Loaded with noupdate="0" so -u job_tracker adds them cleanly to existing DBs -->
+
+    <!-- ==================== SFAX OFFERS ==================== -->
+    <record id="tn_sfax_unitylink" model="job.offer">
+        <field name="name">Ingénieur Transformation Digitale, IA &amp; ERP (Java / Python / Odoo)</field>
+        <field name="company_name">UNITYLINK</field>
+        <field name="location">Sfax, Tunisie</field>
+        <field name="city">Sfax</field>
+        <field name="country">Tunisia</field>
+        <field name="work_mode">hybrid</field>
+        <field name="contract_type">full_time</field>
+        <field name="salary_info">2000 - 2500 TND / Month</field>
+        <field name="source">keejob</field>
+        <field name="job_url">https://www.keejob.com/offres-emploi/247027/informatcien-ia-syst-dinformation/</field>
+        <field name="external_ref">keejob-247027-unitylink-sfax</field>
+        <field name="tags_text">Java, Python, Odoo, ERP, AI, Full-Stack</field>
+        <field name="description">Pilotage SI &amp; Transformation Digitale à Sfax : coordination ERP (Axelor / Odoo), automatisation IA / LLM, développement Java &amp; Python Full-Stack et mobile. Poste hybride (SIVP / CDD / CDI).</field>
+        <field name="profile_id" ref="profile_default"/>
+        <field name="match_score">85.0</field>
+        <field name="matched_keywords">Python, Odoo, Java</field>
+    </record>
+
+    <record id="tn_sfax_mas_groupe" model="job.offer">
+        <field name="name">Développeur Full Stack &amp; DevOps (Python, Flutter, PostgreSQL, Docker)</field>
+        <field name="company_name">MAS Groupe</field>
+        <field name="location">Sfax, Tunisie</field>
+        <field name="city">Sfax</field>
+        <field name="country">Tunisia</field>
+        <field name="work_mode">onsite</field>
+        <field name="contract_type">full_time</field>
+        <field name="source">tanitjobs</field>
+        <field name="job_url">https://www.tanitjobs.com/job/2075842/d%C3%A9veloppeur-full-stack-devops-h-f-flatter-python-web-mobile-sql-et-mod%C3%A9lisation-de-bases-de-donn%C3%A9es-postgresql-mysql-sfax/</field>
+        <field name="external_ref">tanitjobs-2075842-mas-sfax</field>
+        <field name="tags_text">Python, Flutter, PostgreSQL, MySQL, SQL, Docker, REST, DevOps</field>
+        <field name="description">Conception et maintenance d'applications Web &amp; Mobile à Sfax avec Python, Flutter, PostgreSQL/MySQL, Docker, CI/CD et API REST (3 postes ouverts, CDI).</field>
+        <field name="profile_id" ref="profile_default"/>
+        <field name="match_score">80.0</field>
+        <field name="matched_keywords">Python, Docker, SQL, REST</field>
+    </record>
+
+    <record id="tn_sfax_yuma" model="job.offer">
+        <field name="name">Développeur Junior (React / Node.js / SQL)</field>
+        <field name="company_name">YUMA</field>
+        <field name="location">Sfax Ville, Sfax, Tunisie</field>
+        <field name="city">Sfax</field>
+        <field name="country">Tunisia</field>
+        <field name="work_mode">remote</field>
+        <field name="contract_type">full_time</field>
+        <field name="salary_info">1200 - 1700 TND / Month</field>
+        <field name="source">keejob</field>
+        <field name="job_url">https://www.keejob.com/offres-emploi/239737/d%C3%A9veloppeur-junior-react-nodejs/</field>
+        <field name="external_ref">keejob-239737-yuma-sfax</field>
+        <field name="tags_text">React, Node.js, JavaScript, SQL, REST, Git</field>
+        <field name="description">Développement et maintenance d'applications web modernes en React et Node.js à Sfax Ville en télétravail, API backend et bases SQL.</field>
+        <field name="profile_id" ref="profile_default"/>
+        <field name="match_score">68.0</field>
+        <field name="matched_keywords">SQL, React</field>
+    </record>
+
+    <record id="tn_sfax_piva" model="job.offer">
+        <field name="name">Junior Full Stack Engineer</field>
+        <field name="company_name">PIVA Software</field>
+        <field name="location">Sfax, Sfax, Tunisia</field>
+        <field name="city">Sfax</field>
+        <field name="country">Tunisia</field>
+        <field name="work_mode">onsite</field>
+        <field name="contract_type">full_time</field>
+        <field name="source">linkedin</field>
+        <field name="job_url">https://tn.linkedin.com/jobs/software-ingenieur-jobs</field>
+        <field name="external_ref">linkedin-piva-sfax-1</field>
+        <field name="tags_text">Full Stack, Software Engineering, Backend, Frontend</field>
+        <field name="description">Active recruitment for a Junior Full Stack Software Engineer in Sfax, Tunisia.</field>
+        <field name="profile_id" ref="profile_default"/>
+        <field name="match_score">45.0</field>
+        <field name="matched_keywords">Software</field>
+    </record>
+
+    <record id="tn_sfax_sofrecom" model="job.offer">
+        <field name="name">Ingénieur Développement Logiciel</field>
+        <field name="company_name">Sofrecom Tunisie</field>
+        <field name="location">Sfax, Tunisia</field>
+        <field name="city">Sfax</field>
+        <field name="country">Tunisia</field>
+        <field name="work_mode">hybrid</field>
+        <field name="contract_type">full_time</field>
+        <field name="source">linkedin</field>
+        <field name="job_url">https://tn.linkedin.com/jobs/jobs-in-sfax-governorate</field>
+        <field name="external_ref">linkedin-sofrecom-sfax-1</field>
+        <field name="tags_text">Java, Software Development, Backend, Agile</field>
+        <field name="description">Software development engineering role with Sofrecom Tunisie in Sfax Governorate.</field>
+        <field name="profile_id" ref="profile_default"/>
+        <field name="match_score">55.0</field>
+        <field name="matched_keywords">Java, Software</field>
+    </record>
+
+    <record id="tn_sfax_stratis_devops" model="job.offer">
+        <field name="name">Administrateur Système Linux &amp; DevOps</field>
+        <field name="company_name">STRATIS WorldWide</field>
+        <field name="location">Sfax Metropolitan Area, Tunisia</field>
+        <field name="city">Sfax</field>
+        <field name="country">Tunisia</field>
+        <field name="work_mode">hybrid</field>
+        <field name="contract_type">full_time</field>
+        <field name="source">linkedin</field>
+        <field name="job_url">https://tn.linkedin.com/jobs/jobs-in-sfax-governorate</field>
+        <field name="external_ref">linkedin-stratis-devops-sfax</field>
+        <field name="tags_text">Linux, DevOps, Docker, CI/CD</field>
+        <field name="description">Linux System Administrator &amp; DevOps engineer in Sfax (remote work possible) managing servers, containers, and deployments.</field>
+        <field name="profile_id" ref="profile_default"/>
+        <field name="match_score">55.0</field>
+        <field name="matched_keywords">Docker</field>
+    </record>
+
+    <record id="tn_sfax_proged" model="job.offer">
+        <field name="name">Développeur Full Stack Senior (React JS / .NET Core / C#)</field>
+        <field name="company_name">PROGED SOLUTIONS</field>
+        <field name="location">Sfax, Tunisia</field>
+        <field name="city">Sfax</field>
+        <field name="country">Tunisia</field>
+        <field name="work_mode">onsite</field>
+        <field name="contract_type">full_time</field>
+        <field name="source">linkedin</field>
+        <field name="job_url">https://tn.linkedin.com/jobs/web-developer-jobs</field>
+        <field name="external_ref">linkedin-proged-sfax</field>
+        <field name="tags_text">React, .NET Core, C#, Full Stack, SQL</field>
+        <field name="description">Full Stack React JS and .NET Core / C# engineering position based in Sfax, Tunisia.</field>
+        <field name="profile_id" ref="profile_default"/>
+        <field name="match_score">52.0</field>
+        <field name="matched_keywords">React, SQL</field>
+    </record>
+
+    <record id="tn_sfax_tuniteam" model="job.offer">
+        <field name="name">Développeur Full Stack Senior (Node.js / React / Mobile)</field>
+        <field name="company_name">TuniTeam</field>
+        <field name="location">Sfax, Tunisie</field>
+        <field name="city">Sfax</field>
+        <field name="country">Tunisia</field>
+        <field name="work_mode">onsite</field>
+        <field name="contract_type">full_time</field>
+        <field name="source">tanitjobs</field>
+        <field name="job_url">https://www.tanitjobs.com/jobs/</field>
+        <field name="external_ref">tanitjobs-tuniteam-sfax</field>
+        <field name="tags_text">Node.js, React, Mobile, JavaScript</field>
+        <field name="description">Développement de solutions digitales web et mobiles à Sfax au sein de l'équipe technique TuniTeam.</field>
+        <field name="profile_id" ref="profile_default"/>
+        <field name="match_score">48.0</field>
+        <field name="matched_keywords">React</field>
+    </record>
+
+    <!-- ==================== OTHER TUNISIA OFFERS ==================== -->
+    <record id="tn_ariana_pure_beauty_odoo" model="job.offer">
+        <field name="name">Développeur Python Junior &amp; Odoo ERP / IA</field>
+        <field name="company_name">PURE BEAUTY LABS</field>
+        <field name="location">La Soukra, Ariana, Tunisie</field>
+        <field name="city">Ariana</field>
+        <field name="country">Tunisia</field>
+        <field name="work_mode">onsite</field>
+        <field name="contract_type">full_time</field>
+        <field name="source">tanitjobs</field>
+        <field name="job_url">https://www.tanitjobs.com/job/2030285/d%C3%A9veloppeur-python-junior-h-f-la-soukra/</field>
+        <field name="external_ref">tanitjobs-2030285-purebeauty-odoo</field>
+        <field name="tags_text">Python, Odoo, ERP, AI, LLM, Web</field>
+        <field name="description">Développement d'applications web Python, modules ERP Odoo et solutions d'intelligence artificielle (LLM) à La Soukra (CDI / SIVP, 0-2 ans d'expérience).</field>
+        <field name="profile_id" ref="profile_default"/>
+        <field name="match_score">78.0</field>
+        <field name="matched_keywords">Python, Odoo</field>
+    </record>
+
+    <record id="tn_tunis_talentkompass_python" model="job.offer">
+        <field name="name">Junior Python Developer (Remote Internship - IT)</field>
+        <field name="company_name">TalentKompass Deutschland</field>
+        <field name="location">Tunis, Tunisia (Remote)</field>
+        <field name="city">Tunis</field>
+        <field name="country">Tunisia</field>
+        <field name="work_mode">remote</field>
+        <field name="contract_type">internship</field>
+        <field name="source">linkedin</field>
+        <field name="job_url">https://tn.linkedin.com/jobs/software-ingenieur-jobs</field>
+        <field name="external_ref">linkedin-talentkompass-python-tn</field>
+        <field name="tags_text">Python, Backend, Remote, Internship</field>
+        <field name="description">Remote IT internship for Junior Python Developers based in Tunisia.</field>
+        <field name="profile_id" ref="profile_default"/>
+        <field name="match_score">60.0</field>
+        <field name="matched_keywords">Python</field>
+    </record>
+
+    <record id="tn_tunis_talentkompass_java" model="job.offer">
+        <field name="name">Junior Java Developer (Remote Internship - IT)</field>
+        <field name="company_name">TalentKompass Deutschland</field>
+        <field name="location">Tunis, Tunisia (Remote)</field>
+        <field name="city">Tunis</field>
+        <field name="country">Tunisia</field>
+        <field name="work_mode">remote</field>
+        <field name="contract_type">internship</field>
+        <field name="source">linkedin</field>
+        <field name="job_url">https://tn.linkedin.com/jobs/junior-java-developer-jobs</field>
+        <field name="external_ref">linkedin-talentkompass-java-tn</field>
+        <field name="tags_text">Java, Backend, Remote, Internship</field>
+        <field name="description">Remote IT internship for Junior Java Developers based in Tunisia.</field>
+        <field name="profile_id" ref="profile_default"/>
+        <field name="match_score">60.0</field>
+        <field name="matched_keywords">Java</field>
+    </record>
+
+    <record id="tn_tunisia_virtualexpo_java" model="job.offer">
+        <field name="name">Développeur Java JEE Full Remote (F/H)</field>
+        <field name="company_name">VirtualExpo Group</field>
+        <field name="location">Tunisia (Full Remote)</field>
+        <field name="city">Tunis</field>
+        <field name="country">Tunisia</field>
+        <field name="work_mode">remote</field>
+        <field name="contract_type">full_time</field>
+        <field name="source">linkedin</field>
+        <field name="job_url">https://tn.linkedin.com/jobs/software-ingenieur-jobs</field>
+        <field name="external_ref">linkedin-virtualexpo-java-tn</field>
+        <field name="tags_text">Java, JEE, Backend, SQL, Remote</field>
+        <field name="description">Full-remote Java JEE developer role open across Tunisia.</field>
+        <field name="profile_id" ref="profile_default"/>
+        <field name="match_score">75.0</field>
+        <field name="matched_keywords">Java, Backend, SQL</field>
+    </record>
+
+    <record id="tn_tunis_pulpetech" model="job.offer">
+        <field name="name">Développeur(se) Full Stack Python / Angular</field>
+        <field name="company_name">PULPETECH</field>
+        <field name="location">Tunis, Tunisie</field>
+        <field name="city">Tunis</field>
+        <field name="country">Tunisia</field>
+        <field name="work_mode">onsite</field>
+        <field name="contract_type">full_time</field>
+        <field name="source">tanitjobs</field>
+        <field name="job_url">https://www.tanitjobs.com/jobs/</field>
+        <field name="external_ref">tanitjobs-pulpetech-tunis</field>
+        <field name="tags_text">Python, Angular, Full Stack, REST</field>
+        <field name="description">Concevoir, développer et maintenir des applications web performantes et évolutives en Python et Angular à Tunis.</field>
+        <field name="profile_id" ref="profile_default"/>
+        <field name="match_score">62.0</field>
+        <field name="matched_keywords">Python</field>
+    </record>
+
+    <record id="tn_tunis_teamwill_java" model="job.offer">
+        <field name="name">Développeur Fullstack Java / REST API / Spring Boot / Vue.js</field>
+        <field name="company_name">TEAMWILL</field>
+        <field name="location">Tunis, Tunisia</field>
+        <field name="city">Tunis</field>
+        <field name="country">Tunisia</field>
+        <field name="work_mode">hybrid</field>
+        <field name="contract_type">full_time</field>
+        <field name="source">linkedin</field>
+        <field name="job_url">https://tn.linkedin.com/jobs/web-developer-jobs</field>
+        <field name="external_ref">linkedin-teamwill-tunis</field>
+        <field name="tags_text">Java, REST, Spring Boot, Vue.js, SQL</field>
+        <field name="description">Fullstack Java, Spring Boot, REST API and Vue.js developer role at Teamwill Tunis.</field>
+        <field name="profile_id" ref="profile_default"/>
+        <field name="match_score">72.0</field>
+        <field name="matched_keywords">Java, REST, SQL</field>
+    </record>
+
+    <record id="tn_sousse_clevertech" model="job.offer">
+        <field name="name">Développeur Full Stack Next.js / NestJS</field>
+        <field name="company_name">CleverTech</field>
+        <field name="location">Sousse, Tunisie</field>
+        <field name="city">Sousse</field>
+        <field name="country">Tunisia</field>
+        <field name="work_mode">onsite</field>
+        <field name="contract_type">full_time</field>
+        <field name="source">tanitjobs</field>
+        <field name="job_url">https://www.tanitjobs.com/jobs/</field>
+        <field name="external_ref">tanitjobs-clevertech-sousse</field>
+        <field name="tags_text">Next.js, NestJS, TypeScript, REST, SQL</field>
+        <field name="description">Développement et amélioration d'applications web modernes Next.js / NestJS à Sousse.</field>
+        <field name="profile_id" ref="profile_default"/>
+        <field name="match_score">50.0</field>
+        <field name="matched_keywords">REST, SQL</field>
+    </record>
+</odoo>

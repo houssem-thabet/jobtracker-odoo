@@ -244,3 +244,15 @@ class TestJobTracker(TransactionCase):
         self.assertTrue(
             old_app.activity_ids.filtered(lambda a: a.summary and "FollowUp Corp" in a.summary)
         )
+
+    def test_09_country_classification_and_tunisia_offers(self):
+        """Fetcher classifies Tunisia/Sfax vs Worldwide vs Germany accurately."""
+        c1, city1 = self.Fetcher._infer_country_and_city("Sfax, Tunisie")
+        self.assertEqual(c1, "Tunisia")
+        self.assertEqual(city1, "Sfax")
+
+        c2, _ = self.Fetcher._infer_country_and_city("Worldwide Only")
+        self.assertEqual(c2, "Worldwide (Remote)")
+
+        c3, _ = self.Fetcher._infer_country_and_city("Berlin, Germany")
+        self.assertEqual(c3, "Germany")
