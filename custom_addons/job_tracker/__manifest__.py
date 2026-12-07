@@ -1,6 +1,6 @@
 {
     "name": "JobTracker - Smart Job Finder & Auto-Apply",
-    "version": "17.0.1.4.0",
+    "version": "17.0.1.5.0",
     "category": "Human Resources/Recruitment",
     "summary": "Discover matching jobs from public APIs & LinkedIn URLs, score them against your profile, and send application demands.",
     "description": """

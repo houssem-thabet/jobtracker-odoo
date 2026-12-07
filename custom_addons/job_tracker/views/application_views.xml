@@ -4,43 +4,58 @@
         <field name="name">job.application.kanban</field>
         <field name="model">job.application</field>
         <field name="arch" type="xml">
-            <kanban default_group_by="state" class="o_kanban_small_column">
+            <kanban default_group_by="state" class="o_kanban_small_column jt-pipeline-board">
                 <field name="name"/>
+                <field name="profile_id"/>
                 <field name="company_name"/>
                 <field name="company_email"/>
                 <field name="match_score"/>
                 <field name="state"/>
                 <field name="applied_date"/>
+                <field name="interview_date"/>
                 <field name="activity_ids"/>
                 <field name="activity_state"/>
                 <templates>
                     <t t-name="kanban-box">
-                        <div t-attf-class="oe_kanban_global_click jt-card #{record.match_score.raw_value &gt;= 70 ? 'jt-card-high' : (record.match_score.raw_value &gt;= 45 ? 'jt-card-mid' : 'jt-card-low')}">
-                            <div class="d-flex justify-content-between align-items-start mb-1">
-                                <span class="jt-company">
-                                    <i class="fa fa-building-o me-1"/> <field name="company_name"/>
+                        <div t-attf-class="oe_kanban_global_click jt-pipe-card jt-stage-#{record.state.raw_value}">
+                            <div class="jt-pipe-head">
+                                <span class="jt-pipe-company">
+                                    <field name="company_name"/>
                                 </span>
-                                <span t-attf-class="jt-pill #{record.match_score.raw_value &gt;= 70 ? 'jt-pill-teal' : (record.match_score.raw_value &gt;= 45 ? 'jt-pill-indigo' : 'jt-pill-amber')}">
+                                <span class="jt-pipe-score">
                                     <field name="match_score"/>%
                                 </span>
                             </div>
 
-                            <strong class="jt-card-title">
-                                <field name="name"/>
-                            </strong>
+                            <div class="jt-pipe-body">
+                                <div class="jt-pipe-title">
+                                    <field name="name"/>
+                                </div>
 
-                            <div class="jt-meta-row" t-if="record.company_email.raw_value">
-                                <i class="fa fa-envelope-o me-1"/> <field name="company_email"/>
+                                <div class="jt-pipe-detail" t-if="record.company_email.raw_value">
+                                    <i class="fa fa-envelope-o me-1"/> <field name="company_email"/>
+                                </div>
+                                <div class="jt-pipe-detail text-warning" t-else="">
+                                    <i class="fa fa-exclamation-circle me-1"/> HR email missing
+                                </div>
                             </div>
 
-                            <div class="jt-card-footer">
-                                <span class="text-muted small" t-if="record.applied_date.raw_value">
-                                    <i class="fa fa-paper-plane me-1"/> <field name="applied_date"/>
-                                </span>
-                                <span class="text-muted small" t-else="">
-                                    <i class="fa fa-pencil me-1"/> Draft ready
-                                </span>
-                                <div class="oe_kanban_bottom_right">
+                            <div class="jt-pipe-foot">
+                                <div class="jt-pipe-date">
+                                    <t t-if="record.applied_date.raw_value">
+                                        <i class="fa fa-paper-plane-o me-1"/> Sent <field name="applied_date"/>
+                                    </t>
+                                    <t t-else="">
+                                        <i class="fa fa-clock-o me-1"/> Ready to send
+                                    </t>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <button t-if="record.state.raw_value === 'matched' || record.state.raw_value === 'draft'"
+                                            name="action_send_demand"
+                                            type="object"
+                                            class="btn btn-sm btn-primary jt-pipe-send-btn">
+                                        Send
+                                    </button>
                                     <field name="activity_ids" widget="kanban_activity"/>
                                 </div>
                             </div>

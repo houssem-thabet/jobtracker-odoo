@@ -1,12 +1,12 @@
-/* JobTracker v1.2 — Modern SaaS Styling for Odoo 17 Backend */
+/* JobTracker v1.5 — Distinct UI for Offers vs Pipeline + Minimalist Homepage */
 
+/* ==================== PROFILE BANNER ==================== */
 .jt-hero {
-    background: linear-gradient(135deg, #4338CA 0%, #0D9488 100%);
+    background: #1E293B;
     color: #FFFFFF;
-    border-radius: 12px;
+    border-radius: 10px;
     padding: 18px 22px;
     margin-bottom: 18px;
-    box-shadow: 0 6px 18px rgba(67, 56, 202, 0.18);
 }
 
 .jt-hero h2 {
@@ -17,419 +17,451 @@
 }
 
 .jt-hero p {
-    color: #E0E7FF;
+    color: #CBD5E1;
     margin: 0;
     font-size: 13px;
 }
 
-/* Kanban Card Enhancements */
-.jt-card {
-    border-radius: 10px !important;
-    border: 1px solid #E2E8F0 !important;
-    border-left: 4px solid #4338CA !important;
-    padding: 12px !important;
+.jt-section-banner {
+    background: #F8FAFC;
+    border-left: 3px solid #334155;
+    padding: 8px 12px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    color: #1E293B;
+    font-size: 12.5px;
+}
+
+/* ==================== 1. JOB OFFERS BOARD (Job Directory Style) ==================== */
+
+.jt-job-listing {
     background: #FFFFFF !important;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05) !important;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 10px !important;
+    padding: 14px !important;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.jt-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.10) !important;
+.jt-job-listing:hover {
+    border-color: #94A3B8 !important;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06) !important;
 }
 
-.jt-card-high {
-    border-left-color: #0D9488 !important;
+.jt-job-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
 }
 
-.jt-card-mid {
-    border-left-color: #4338CA !important;
+.jt-job-org {
+    display: flex;
+    align-items: center;
+    gap: 9px;
 }
 
-.jt-card-low {
-    border-left-color: #D97706 !important;
+.jt-org-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: #F1F5F9;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
 }
 
-.jt-card-title {
+.jt-org-name {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #1E293B;
+    line-height: 1.2;
+}
+
+.jt-org-loc {
+    font-size: 11.5px;
+    color: #64748B;
+}
+
+.jt-score-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: #0F766E;
+    background: #F0FDFA;
+    border: 1px solid #CCFBF1;
+    border-radius: 6px;
+    padding: 2px 8px;
+    white-space: nowrap;
+}
+
+.jt-job-role {
     font-size: 14.5px;
     font-weight: 700;
     color: #0F172A;
-    margin-bottom: 4px;
-    display: block;
+    margin-bottom: 8px;
+    line-height: 1.3;
 }
 
-.jt-company {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: #4338CA;
-    margin-bottom: 6px;
+.jt-score-track {
+    width: 100%;
+    height: 4px;
+    background: #F1F5F9;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 10px;
 }
 
-.jt-meta-row {
-    font-size: 11.8px;
-    color: #64748B;
-    margin-bottom: 6px;
+.jt-score-fill {
+    height: 100%;
+    background: #0D9488;
+    border-radius: 4px;
 }
 
-.jt-pill {
-    display: inline-block;
-    padding: 2px 9px;
-    border-radius: 999px;
+.jt-job-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 8px;
+}
+
+.jt-chip {
     font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.2px;
+    font-weight: 600;
+    color: #475569;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 5px;
+    padding: 1px 7px;
+    text-transform: capitalize;
 }
 
-.jt-pill-teal {
-    background-color: #CCFBF1;
+.jt-chip-source {
+    color: #3730A3;
+    background: #EEF2FF;
+    border-color: #E0E7FF;
+}
+
+.jt-job-skills {
+    font-size: 11px;
+    color: #64748B;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 10px;
+}
+
+.jt-job-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 9px;
+    border-top: 1px solid #F1F5F9;
+}
+
+.jt-applied-note {
+    font-size: 11.5px;
+    font-weight: 600;
     color: #0F766E;
 }
 
-.jt-pill-indigo {
-    background-color: #E0E7FF;
-    color: #3730A3;
+.jt-apply-btn {
+    padding: 2px 11px !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    border-radius: 6px !important;
 }
 
-.jt-pill-amber {
-    background-color: #FEF3C7;
-    color: #B45309;
+/* ==================== 2. APPLICATION PIPELINE (Stage Workflow Cards) ==================== */
+
+.jt-pipe-card {
+    background: #FFFFFF !important;
+    border: 1px solid #CBD5E1 !important;
+    border-top: 4px solid #64748B !important;
+    border-radius: 6px !important;
+    padding: 0 !important;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
 }
 
-.jt-pill-coral {
-    background-color: #FFE4E6;
-    color: #BE123C;
-}
+.jt-stage-matched,
+.jt-stage-draft     { border-top-color: #64748B !important; }
+.jt-stage-sent      { border-top-color: #2563EB !important; }
+.jt-stage-interview { border-top-color: #D97706 !important; }
+.jt-stage-offer     { border-top-color: #059669 !important; }
+.jt-stage-rejected  { border-top-color: #DC2626 !important; }
 
-.jt-keywords {
-    font-size: 11px;
-    color: #334155;
+.jt-pipe-head {
     background: #F8FAFC;
-    border: 1px solid #E2E8F0;
-    border-radius: 6px;
-    padding: 4px 8px;
-    margin-top: 6px;
+    border-bottom: 1px solid #E2E8F0;
+    padding: 7px 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-.jt-card-footer {
-    margin-top: 10px;
-    padding-top: 8px;
+.jt-pipe-company {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #334155;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.jt-pipe-score {
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+    font-variant-numeric: tabular-nums;
+}
+
+.jt-pipe-body {
+    padding: 10px 11px;
+}
+
+.jt-pipe-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0F172A;
+    margin-bottom: 5px;
+    line-height: 1.3;
+}
+
+.jt-pipe-detail {
+    font-size: 11.5px;
+    color: #64748B;
+}
+
+.jt-pipe-foot {
+    padding: 7px 11px;
+    background: #FFFFFF;
     border-top: 1px dashed #E2E8F0;
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
-.jt-section-banner {
-    background: #EEF2FF;
-    border-left: 4px solid #4338CA;
-    padding: 8px 12px;
-    border-radius: 6px;
-    margin-bottom: 10px;
-    color: #1E293B;
-    font-size: 12.5px;
+.jt-pipe-date {
+    font-size: 11px;
+    color: #64748B;
 }
 
-/* ==================== ANIMATED HOMEPAGE DASHBOARD ==================== */
+.jt-pipe-send-btn {
+    padding: 1px 9px !important;
+    font-size: 11px !important;
+    border-radius: 4px !important;
+}
+
+/* ==================== 3. SIMPLE EDITORIAL HOMEPAGE ==================== */
 
 .jt-home-wrapper {
-    background: #F1F5F9;
-    padding: 22px 26px;
+    background: #F8FAFC;
+    padding: 24px 28px;
 }
 
 .jt-home-container {
-    max-width: 1280px;
+    max-width: 1180px;
     margin: 0 auto;
 }
 
-@keyframes jtGradientShift {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
+@keyframes jtSubtleFade {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes jtFadeUp {
-    from { opacity: 0; transform: translateY(14px); }
-    to { opacity: 1; transform: translateY(0); }
+@keyframes jtBarFill {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
 }
 
-@keyframes jtPulseRing {
-    0% { transform: scale(0.75); opacity: 0.75; }
-    100% { transform: scale(1.35); opacity: 0; }
-}
-
-@keyframes jtRadarSpin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-}
-
-@keyframes jtFloat {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-7px); }
-}
-
-@keyframes jtDotPulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.45; transform: scale(1.3); }
-}
-
-.jt-home-hero {
-    background: linear-gradient(-45deg, #0F172A, #3730A3, #4338CA, #0D9488);
-    background-size: 300% 300%;
-    animation: jtGradientShift 12s ease infinite, jtFadeUp 0.5s ease-out;
-    color: #FFFFFF;
-    border-radius: 16px;
-    padding: 28px 32px;
-    margin-bottom: 22px;
+.jt-clean-hero {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 26px 28px;
+    margin-bottom: 18px;
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    gap: 24px;
-    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.22);
-    overflow: hidden;
-    position: relative;
-}
-
-.jt-hero-left {
-    flex: 1 1 62%;
-    z-index: 2;
-}
-
-.jt-hero-pill {
-    display: inline-flex;
     align-items: center;
-    gap: 8px;
-    background: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    border-radius: 999px;
-    padding: 4px 12px;
+    gap: 28px;
+    animation: jtSubtleFade 0.35s ease-out;
+}
+
+.jt-clean-hero-main {
+    flex: 1 1 60%;
+}
+
+.jt-eyebrow {
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.7px;
-    margin-bottom: 12px;
+    letter-spacing: 0.9px;
+    color: #0F766E;
+    margin-bottom: 8px;
 }
 
-.jt-live-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #34D399;
-    animation: jtDotPulse 1.6s infinite;
+.jt-clean-hero h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #0F172A !important;
+    margin: 0 0 8px 0;
 }
 
-.jt-home-hero h1 {
-    color: #FFFFFF !important;
-    font-size: 28px;
-    font-weight: 800;
-    margin: 0 0 10px 0;
-}
-
-.jt-hero-sub {
-    color: #E2E8F0;
-    font-size: 14px;
+.jt-clean-sub {
+    font-size: 13.5px;
+    color: #475569;
     line-height: 1.55;
     margin: 0 0 18px 0;
-    max-width: 660px;
+    max-width: 610px;
 }
 
-.jt-kw-highlight {
-    color: #5EEAD4;
-    font-weight: 700;
+.jt-inline-kw {
+    color: #0F172A;
+    font-weight: 600;
 }
 
-.jt-hero-actions {
+.jt-clean-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
 }
 
-.jt-btn {
-    border: none;
-    border-radius: 9px;
-    padding: 9px 16px;
+.jt-action-primary {
+    background: #0F172A;
+    color: #FFFFFF;
+    border: 1px solid #0F172A;
+    border-radius: 7px;
+    padding: 8px 15px;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
-    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    transition: background 0.15s ease;
 }
 
-.jt-btn:hover {
-    transform: translateY(-2px);
+.jt-action-primary:hover {
+    background: #1E293B;
 }
 
-.jt-btn-primary {
-    background: #14B8A6;
-    color: #FFFFFF;
-    box-shadow: 0 4px 14px rgba(20, 184, 166, 0.45);
-}
-
-.jt-btn-primary:hover {
-    background: #0D9488;
-}
-
-.jt-btn-glass {
-    background: rgba(255, 255, 255, 0.15);
-    color: #FFFFFF;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-}
-
-.jt-btn-glass:hover {
-    background: rgba(255, 255, 255, 0.25);
-}
-
-/* Radar Visual */
-.jt-hero-visual {
-    flex: 0 0 250px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.jt-radar-box {
-    position: relative;
-    width: 210px;
-    height: 210px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.jt-radar-ring {
-    position: absolute;
-    border-radius: 50%;
-    border: 1.5px solid rgba(94, 234, 212, 0.45);
-}
-
-.jt-ring-1 {
-    width: 110px;
-    height: 110px;
-    animation: jtPulseRing 2.6s ease-out infinite;
-}
-
-.jt-ring-2 {
-    width: 165px;
-    height: 165px;
-    animation: jtPulseRing 2.6s ease-out 0.9s infinite;
-}
-
-.jt-ring-3 {
-    width: 205px;
-    height: 205px;
-    border-color: rgba(255, 255, 255, 0.18);
-}
-
-.jt-radar-sweep {
-    position: absolute;
-    width: 180px;
-    height: 180px;
-    border-radius: 50%;
-    background: conic-gradient(from 0deg, rgba(94, 234, 212, 0.35) 0deg, transparent 65deg);
-    animation: jtRadarSpin 4s linear infinite;
-}
-
-.jt-radar-center {
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
+.jt-action-secondary {
     background: #FFFFFF;
-    color: #4338CA;
+    color: #334155;
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.jt-action-secondary:hover {
+    background: #F8FAFC;
+    border-color: #94A3B8;
+}
+
+/* Simple 3-step sequential workflow indicator */
+.jt-clean-workflow {
+    flex: 0 0 265px;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 22px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-    z-index: 3;
-}
-
-.jt-float-chip {
-    position: absolute;
-    background: #FFFFFF;
-    color: #0F172A;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 999px;
-    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.22);
-    z-index: 4;
-    white-space: nowrap;
-}
-
-.jt-chip-1 { top: 8px; right: 0; animation: jtFloat 3.4s ease-in-out infinite; }
-.jt-chip-2 { bottom: 16px; left: -12px; animation: jtFloat 3.8s ease-in-out 0.6s infinite; }
-.jt-chip-3 { top: 34px; left: -10px; animation: jtFloat 3.1s ease-in-out 1.2s infinite; }
-
-/* KPI Grid */
-.jt-kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 16px;
-    margin-bottom: 22px;
-}
-
-.jt-kpi-card {
-    background: #FFFFFF;
-    border-radius: 12px;
-    padding: 16px 18px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px;
+    background: #F8FAFC;
     border: 1px solid #E2E8F0;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    cursor: pointer;
-    transition: transform 0.16s ease, box-shadow 0.16s ease;
+    border-radius: 10px;
 }
 
-.jt-kpi-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.09);
+.jt-wf-step {
+    display: flex;
+    align-items: center;
+    gap: 11px;
 }
 
-.jt-kpi-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 12px;
+.jt-wf-1 { animation: jtSubtleFade 0.35s ease-out 0.05s both; }
+.jt-wf-2 { animation: jtSubtleFade 0.35s ease-out 0.18s both; }
+.jt-wf-3 { animation: jtSubtleFade 0.35s ease-out 0.31s both; }
+
+.jt-wf-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    color: #0F172A;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #FFFFFF;
-    font-size: 20px;
+    font-size: 12.5px;
     flex-shrink: 0;
 }
 
-.jt-bg-indigo { background: linear-gradient(135deg, #4338CA, #6366F1); }
-.jt-bg-teal   { background: linear-gradient(135deg, #0D9488, #14B8A6); }
-.jt-bg-coral  { background: linear-gradient(135deg, #E11D48, #F43F5E); }
-.jt-bg-amber  { background: linear-gradient(135deg, #D97706, #F59E0B); }
-
-.jt-kpi-val {
-    font-size: 23px;
-    font-weight: 800;
-    color: #0F172A;
-    line-height: 1.1;
-}
-
-.jt-kpi-sub {
-    font-size: 13px;
-    font-weight: 600;
-    color: #64748B;
-}
-
-.jt-kpi-lbl {
+.jt-wf-title {
     font-size: 12.5px;
-    color: #64748B;
-    font-weight: 600;
-    margin-top: 2px;
+    font-weight: 700;
+    color: #0F172A;
 }
 
-.jt-anim-1 { animation: jtFadeUp 0.45s ease-out 0.05s both; }
-.jt-anim-2 { animation: jtFadeUp 0.45s ease-out 0.12s both; }
-.jt-anim-3 { animation: jtFadeUp 0.45s ease-out 0.19s both; }
-.jt-anim-4 { animation: jtFadeUp 0.45s ease-out 0.26s both; }
+.jt-wf-desc {
+    font-size: 11px;
+    color: #64748B;
+}
 
-/* Bottom Panels */
+.jt-wf-line {
+    width: 1px;
+    height: 10px;
+    background: #CBD5E1;
+    margin-left: 15px;
+}
+
+/* Summary Strip */
+.jt-stat-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.jt-stat-box {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 15px 18px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+    animation: jtSubtleFade 0.35s ease-out 0.1s both;
+}
+
+.jt-stat-box:hover {
+    border-color: #94A3B8;
+    transform: translateY(-1px);
+}
+
+.jt-stat-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748B;
+    margin-bottom: 4px;
+}
+
+.jt-stat-num {
+    font-size: 24px;
+    font-weight: 700;
+    color: #0F172A;
+    font-variant-numeric: tabular-nums;
+}
+
+.jt-stat-note {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #64748B;
+}
+
+/* Two-Column Panels */
 .jt-home-split {
     display: grid;
-    grid-template-columns: 310px 1fr;
-    gap: 18px;
+    grid-template-columns: 290px 1fr;
+    gap: 16px;
 }
 
 @media (max-width: 992px) {
@@ -438,10 +470,10 @@
 
 .jt-panel {
     background: #FFFFFF;
-    border-radius: 12px;
     border: 1px solid #E2E8F0;
+    border-radius: 10px;
     padding: 16px 18px;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    animation: jtSubtleFade 0.35s ease-out 0.18s both;
 }
 
 .jt-panel-hdr {
@@ -454,7 +486,7 @@
 }
 
 .jt-panel-hdr h3 {
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 700;
     color: #0F172A;
     margin: 0;
@@ -463,29 +495,28 @@
 .jt-country-list {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
 }
 
 .jt-country-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 9px 12px;
-    border-radius: 8px;
+    padding: 8px 11px;
+    border-radius: 7px;
     background: #F8FAFC;
     border: 1px solid #E2E8F0;
     cursor: pointer;
-    transition: background 0.15s ease, transform 0.15s ease;
+    transition: background 0.12s ease;
 }
 
 .jt-country-row:hover {
-    background: #EEF2FF;
-    transform: translateX(3px);
+    background: #F1F5F9;
 }
 
 .jt-sfax-shortcut {
     background: #F0FDFA;
-    border-color: #99F6E4;
+    border-color: #CCFBF1;
 }
 
 .jt-country-name {
@@ -494,32 +525,77 @@
     color: #1E293B;
 }
 
-.jt-top-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 12px;
+.jt-count-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #334155;
+    background: #E2E8F0;
+    border-radius: 999px;
+    padding: 1px 8px;
 }
 
-.jt-mini-offer {
+.jt-badge-accent {
+    background: #CCFBF1;
+    color: #0F766E;
+}
+
+.jt-top-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.jt-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 12px;
     border: 1px solid #E2E8F0;
-    border-left: 4px solid #0D9488;
-    border-radius: 9px;
-    padding: 11px 13px;
-    background: #FFFFFF;
+    border-radius: 8px;
     cursor: pointer;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    transition: background 0.12s ease, border-color 0.12s ease;
 }
 
-.jt-mini-offer:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
+.jt-top-row:hover {
+    background: #F8FAFC;
+    border-color: #CBD5E1;
 }
 
-.jt-mini-title {
+.jt-top-role {
     font-size: 13.5px;
     font-weight: 700;
     color: #0F172A;
-    margin-bottom: 5px;
-    line-height: 1.3;
 }
 
+.jt-top-meta {
+    font-size: 12px;
+    color: #64748B;
+    margin-top: 2px;
+}
+
+.jt-top-score {
+    flex: 0 0 84px;
+    text-align: right;
+}
+
+.jt-top-pct {
+    font-size: 12px;
+    font-weight: 700;
+    color: #0F766E;
+}
+
+.jt-mini-bar {
+    height: 4px;
+    background: #E2E8F0;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 4px;
+}
+
+.jt-mini-bar-fill {
+    height: 100%;
+    background: #0D9488;
+    transform-origin: left;
+    animation: jtBarFill 0.55s ease-out both;
+}

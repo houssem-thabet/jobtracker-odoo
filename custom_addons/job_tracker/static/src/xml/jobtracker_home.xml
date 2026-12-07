@@ -4,158 +4,130 @@
         <div class="jt-home-wrapper h-100 overflow-auto">
             <div class="jt-home-container">
 
-                <!-- ANIMATED HERO SECTION -->
-                <div class="jt-home-hero">
-                    <div class="jt-hero-left">
-                        <div class="jt-hero-pill">
-                            <span class="jt-live-dot"/>
-                            <span>SMART CAREER RADAR • TUNISIA &amp; REMOTE</span>
-                        </div>
+                <!-- CLEAN EDITORIAL HEADER -->
+                <div class="jt-clean-hero">
+                    <div class="jt-clean-hero-main">
+                        <div class="jt-eyebrow">JOBTRACKER • TUNISIA &amp; REMOTE</div>
                         <h1>
-                            Welcome back, <span t-esc="state.stats.profile_name"/>
+                            Hello, <span t-esc="state.stats.profile_name"/>
                         </h1>
-                        <p class="jt-hero-sub">
-                            JobTracker scans opportunities across <strong>Tunisia (Sfax, Tunis, Sousse)</strong> and
-                            global remote boards, scores every match against your skills
-                            (<span class="jt-kw-highlight" t-esc="state.stats.target_keywords || 'Python, Odoo, Java'"/>),
-                            and sends tailored application demands in one click.
+                        <p class="jt-clean-sub">
+                            Track IT opportunities across <strong>Sfax, Tunis, Sousse</strong> and remote boards,
+                            compare match scores for <span class="jt-inline-kw" t-esc="state.stats.target_keywords || 'Python, Odoo, Java'"/>,
+                            and manage your outgoing application demands.
                         </p>
-                        <div class="jt-hero-actions">
-                            <button class="jt-btn jt-btn-primary" t-on-click="() => this.onFetchNow()" t-att-disabled="state.fetching">
-                                <i t-attf-class="fa #{state.fetching ? 'fa-spinner fa-spin' : 'fa-bolt'} me-2"/>
-                                <t t-if="state.fetching">Scanning Job Boards...</t>
-                                <t t-else="">Fetch Live Jobs Now</t>
+                        <div class="jt-clean-actions">
+                            <button class="jt-action-primary" t-on-click="() => this.onFetchNow()" t-att-disabled="state.fetching">
+                                <i t-attf-class="fa #{state.fetching ? 'fa-spinner fa-spin' : 'fa-refresh'} me-2"/>
+                                <t t-if="state.fetching">Fetching Jobs...</t>
+                                <t t-else="">Fetch Latest Jobs</t>
                             </button>
-                            <button class="jt-btn jt-btn-glass" t-on-click="() => this.openAllOffers()">
-                                <i class="fa fa-briefcase me-2"/> Explore Offers
+                            <button class="jt-action-secondary" t-on-click="() => this.openAllOffers()">
+                                Browse Offers
                             </button>
-                            <button class="jt-btn jt-btn-glass" t-on-click="() => this.openImportWizard()">
-                                <i class="fa fa-linkedin-square me-2"/> Import LinkedIn URL
+                            <button class="jt-action-secondary" t-on-click="() => this.openImportWizard()">
+                                Import URL
                             </button>
-                            <button class="jt-btn jt-btn-glass" t-on-click="() => this.openProfiles()">
-                                <i class="fa fa-sliders me-2"/> Preferences
+                            <button class="jt-action-secondary" t-on-click="() => this.openProfiles()">
+                                Preferences
                             </button>
                         </div>
                     </div>
 
-                    <!-- ANIMATED CAREER RADAR ILLUSTRATION -->
-                    <div class="jt-hero-visual d-none d-lg-flex">
-                        <div class="jt-radar-box">
-                            <div class="jt-radar-ring jt-ring-1"/>
-                            <div class="jt-radar-ring jt-ring-2"/>
-                            <div class="jt-radar-ring jt-ring-3"/>
-                            <div class="jt-radar-sweep"/>
-                            <div class="jt-radar-center">
-                                <i class="fa fa-briefcase"/>
+                    <!-- SIMPLE ANIMATED WORKFLOW STEPPER (Discover -> Match -> Apply) -->
+                    <div class="jt-clean-workflow d-none d-lg-flex">
+                        <div class="jt-wf-step jt-wf-1">
+                            <div class="jt-wf-icon"><i class="fa fa-search"/></div>
+                            <div>
+                                <div class="jt-wf-title">1. Discover</div>
+                                <div class="jt-wf-desc">Tunisia &amp; remote feeds</div>
                             </div>
-                            <div class="jt-float-chip jt-chip-1">
-                                <i class="fa fa-check-circle text-success me-1"/> Sfax • 85%
+                        </div>
+                        <div class="jt-wf-line"/>
+                        <div class="jt-wf-step jt-wf-2">
+                            <div class="jt-wf-icon"><i class="fa fa-sliders"/></div>
+                            <div>
+                                <div class="jt-wf-title">2. Score Match</div>
+                                <div class="jt-wf-desc">Ranked against your CV</div>
                             </div>
-                            <div class="jt-float-chip jt-chip-2">
-                                <i class="fa fa-paper-plane text-primary me-1"/> Odoo Dev
-                            </div>
-                            <div class="jt-float-chip jt-chip-3">
-                                <i class="fa fa-globe text-info me-1"/> Remote
+                        </div>
+                        <div class="jt-wf-line"/>
+                        <div class="jt-wf-step jt-wf-3">
+                            <div class="jt-wf-icon"><i class="fa fa-paper-plane-o"/></div>
+                            <div>
+                                <div class="jt-wf-title">3. Send Demand</div>
+                                <div class="jt-wf-desc">PDF dossier + follow-up</div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- KPI CARDS -->
-                <div class="jt-kpi-grid">
-                    <div class="jt-kpi-card jt-anim-1" t-on-click="() => this.openAllOffers()">
-                        <div class="jt-kpi-icon jt-bg-indigo">
-                            <i class="fa fa-briefcase"/>
-                        </div>
-                        <div>
-                            <div class="jt-kpi-val" t-esc="state.stats.total_offers"/>
-                            <div class="jt-kpi-lbl">Total Job Offers</div>
+                <!-- CLEAN SUMMARY STRIP -->
+                <div class="jt-stat-strip">
+                    <div class="jt-stat-box" t-on-click="() => this.openAllOffers()">
+                        <div class="jt-stat-label">Open Offers</div>
+                        <div class="jt-stat-num" t-esc="state.stats.total_offers"/>
+                    </div>
+                    <div class="jt-stat-box" t-on-click="() => this.openAllOffers('Tunisia', null)">
+                        <div class="jt-stat-label">Tunisia (Sfax)</div>
+                        <div class="jt-stat-num">
+                            <t t-esc="state.stats.tunisia_offers"/>
+                            <span class="jt-stat-note">(<t t-esc="state.stats.sfax_offers"/> in Sfax)</span>
                         </div>
                     </div>
-
-                    <div class="jt-kpi-card jt-anim-2" t-on-click="() => this.openAllOffers('Tunisia', null)">
-                        <div class="jt-kpi-icon jt-bg-teal">
-                            <i class="fa fa-map-marker"/>
-                        </div>
-                        <div>
-                            <div class="jt-kpi-val">
-                                <t t-esc="state.stats.tunisia_offers"/>
-                                <span class="jt-kpi-sub">(<t t-esc="state.stats.sfax_offers"/> Sfax)</span>
-                            </div>
-                            <div class="jt-kpi-lbl">Tunisia Opportunities</div>
+                    <div class="jt-stat-box" t-on-click="() => this.openApplications()">
+                        <div class="jt-stat-label">Applications Sent</div>
+                        <div class="jt-stat-num">
+                            <t t-esc="state.stats.sent_demands"/>
+                            <span class="jt-stat-note">/ <t t-esc="state.stats.total_demands"/> tracked</span>
                         </div>
                     </div>
-
-                    <div class="jt-kpi-card jt-anim-3" t-on-click="() => this.openApplications()">
-                        <div class="jt-kpi-icon jt-bg-coral">
-                            <i class="fa fa-paper-plane"/>
-                        </div>
-                        <div>
-                            <div class="jt-kpi-val">
-                                <t t-esc="state.stats.sent_demands"/>
-                                <span class="jt-kpi-sub">/ <t t-esc="state.stats.total_demands"/> total</span>
-                            </div>
-                            <div class="jt-kpi-lbl">Demands Sent</div>
-                        </div>
-                    </div>
-
-                    <div class="jt-kpi-card jt-anim-4" t-on-click="() => this.openAllOffers()">
-                        <div class="jt-kpi-icon jt-bg-amber">
-                            <i class="fa fa-line-chart"/>
-                        </div>
-                        <div>
-                            <div class="jt-kpi-val"><t t-esc="state.stats.avg_match"/>%</div>
-                            <div class="jt-kpi-lbl">Average Match Score</div>
-                        </div>
+                    <div class="jt-stat-box" t-on-click="() => this.openAllOffers()">
+                        <div class="jt-stat-label">Avg. Match</div>
+                        <div class="jt-stat-num"><t t-esc="state.stats.avg_match"/>%</div>
                     </div>
                 </div>
 
-                <!-- COUNTRY PILLS + TOP MATCHED OFFERS -->
+                <!-- TWO-COLUMN WORKSPACE -->
                 <div class="jt-home-split">
-                    <div class="jt-panel jt-anim-3">
+                    <div class="jt-panel">
                         <div class="jt-panel-hdr">
-                            <h3><i class="fa fa-globe me-2 text-primary"/> Offers by Country</h3>
-                            <button class="btn btn-sm btn-link" t-on-click="() => this.openAllOffers()">View All</button>
+                            <h3>Offers by Country</h3>
+                            <button class="btn btn-sm btn-link p-0" t-on-click="() => this.openAllOffers()">All</button>
                         </div>
                         <div class="jt-country-list">
                             <t t-foreach="state.stats.country_breakdown" t-as="c" t-key="c.country">
                                 <div class="jt-country-row" t-on-click="() => this.openAllOffers(c.country, null)">
-                                    <span class="jt-country-name">
-                                        <i t-attf-class="fa #{c.country === 'Tunisia' ? 'fa-star text-warning' : 'fa-map-pin text-muted'} me-2"/>
-                                        <t t-esc="c.country"/>
-                                    </span>
-                                    <span class="jt-pill jt-pill-indigo" t-esc="c.count"/>
+                                    <span class="jt-country-name" t-esc="c.country"/>
+                                    <span class="jt-count-badge" t-esc="c.count"/>
                                 </div>
                             </t>
                             <div class="jt-country-row jt-sfax-shortcut" t-on-click="() => this.openAllOffers('Tunisia', 'Sfax')">
-                                <span class="jt-country-name">
-                                    <i class="fa fa-crosshairs text-success me-2"/> Sfax Focus
-                                </span>
-                                <span class="jt-pill jt-pill-teal" t-esc="state.stats.sfax_offers"/>
+                                <span class="jt-country-name">Sfax Only</span>
+                                <span class="jt-count-badge jt-badge-accent" t-esc="state.stats.sfax_offers"/>
                             </div>
                         </div>
                     </div>
 
-                    <div class="jt-panel jt-panel-wide jt-anim-4">
+                    <div class="jt-panel">
                         <div class="jt-panel-hdr">
-                            <h3><i class="fa fa-star me-2 text-warning"/> Top Matched Opportunities</h3>
-                            <button class="btn btn-sm btn-link" t-on-click="() => this.openAllOffers()">Open Board →</button>
+                            <h3>Top Matched Offers</h3>
+                            <button class="btn btn-sm btn-link p-0" t-on-click="() => this.openAllOffers()">Open Board →</button>
                         </div>
-                        <div class="jt-top-grid">
+                        <div class="jt-top-list">
                             <t t-foreach="state.stats.top_offers" t-as="offer" t-key="offer.id">
-                                <div class="jt-mini-offer" t-on-click="() => this.openOfferForm(offer.id)">
-                                    <div class="d-flex justify-content-between align-items-center mb-1">
-                                        <span class="jt-company mb-0" t-esc="offer.company_name"/>
-                                        <span t-attf-class="jt-pill #{offer.match_score &gt;= 70 ? 'jt-pill-teal' : 'jt-pill-indigo'}">
-                                            <t t-esc="offer.match_score"/>%
-                                        </span>
+                                <div class="jt-top-row" t-on-click="() => this.openOfferForm(offer.id)">
+                                    <div class="jt-top-info">
+                                        <div class="jt-top-role" t-esc="offer.name"/>
+                                        <div class="jt-top-meta">
+                                            <strong t-esc="offer.company_name"/> • <t t-esc="offer.location || offer.country"/>
+                                        </div>
                                     </div>
-                                    <div class="jt-mini-title" t-esc="offer.name"/>
-                                    <div class="jt-meta-row mb-0">
-                                        <i class="fa fa-map-marker me-1"/>
-                                        <t t-esc="offer.location || offer.country"/>
-                                        <span class="mx-1">•</span>
-                                        <t t-esc="offer.source"/>
+                                    <div class="jt-top-score">
+                                        <span class="jt-top-pct"><t t-esc="offer.match_score"/>%</span>
+                                        <div class="jt-mini-bar">
+                                            <div class="jt-mini-bar-fill" t-attf-style="width: #{offer.match_score}%;"/>
+                                        </div>
                                     </div>
                                 </div>
                             </t>
