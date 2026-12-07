@@ -34,7 +34,7 @@
                         </div>
                     </div>
 
-                    <!-- SIMPLE ANIMATED WORKFLOW STEPPER (Discover -> Match -> Apply) -->
+                    <!-- SIMPLE ANIMATED WORKFLOW STEPPER -->
                     <div class="jt-clean-workflow d-none d-lg-flex">
                         <div class="jt-wf-step jt-wf-1">
                             <div class="jt-wf-icon"><i class="fa fa-search"/></div>
@@ -135,6 +135,117 @@
                     </div>
                 </div>
 
+            </div>
+
+            <!-- FLOATING HOMEPAGE HYBRID AI CHATBOT -->
+            <div class="jt-chat-widget">
+                <t t-if="state.chatOpen">
+                    <div class="jt-chat-drawer">
+                        <div class="jt-chat-head">
+                            <div>
+                                <div class="jt-chat-title">
+                                    <i class="fa fa-comments-o me-2"/> JobTracker Assistant
+                                </div>
+                                <div class="jt-chat-mode" t-esc="state.chatMode"/>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <button class="jt-chat-icon-btn" title="AI Provider Settings" t-on-click="() => this.toggleChatSettings()">
+                                    <i class="fa fa-cog"/>
+                                </button>
+                                <button class="jt-chat-icon-btn" title="Close" t-on-click="() => this.toggleChat()">
+                                    <i class="fa fa-times"/>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- OPTIONAL LLM SETTINGS (OPTION B) -->
+                        <div class="jt-chat-settings" t-if="state.chatSettingsOpen">
+                            <div class="jt-chat-settings-title">Hybrid AI Settings (Optional)</div>
+                            <div class="mb-2">
+                                <label class="form-label small mb-1">Provider</label>
+                                <select class="form-select form-select-sm" t-model="state.aiConfig.provider">
+                                    <option value="groq">Groq (Free / Fast)</option>
+                                    <option value="openai">OpenAI (GPT)</option>
+                                    <option value="ollama">Ollama (Local)</option>
+                                </select>
+                            </div>
+                            <div class="mb-2" t-if="state.aiConfig.provider !== 'ollama'">
+                                <label class="form-label small mb-1">
+                                    API Key <span class="text-muted" t-if="state.aiConfig.has_api_key">(configured)</span>
+                                </label>
+                                <input type="password"
+                                       class="form-control form-control-sm"
+                                       placeholder="Paste key or leave blank for Local mode"
+                                       t-model="state.aiConfig.apiKeyInput"/>
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label small mb-1">Model (optional override)</label>
+                                <input type="text"
+                                       class="form-control form-control-sm"
+                                       placeholder="e.g. llama-3.3-70b-versatile or gpt-4o-mini"
+                                       t-model="state.aiConfig.model"/>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <button class="btn btn-sm btn-outline-secondary" t-on-click="() => this.clearAiKey()">Use Local Only</button>
+                                <button class="btn btn-sm btn-primary" t-on-click="() => this.saveAiSettings()">Save</button>
+                            </div>
+                        </div>
+
+                        <!-- MESSAGES -->
+                        <div class="jt-chat-body" t-ref="chatBody">
+                            <t t-foreach="state.messages" t-as="msg" t-key="msg.id">
+                                <div t-attf-class="jt-msg-row #{msg.role === 'user' ? 'jt-msg-user' : 'jt-msg-bot'}">
+                                    <div class="jt-msg-bubble">
+                                        <div class="jt-msg-text" t-esc="msg.text"/>
+                                        <div class="jt-chat-offers" t-if="msg.offers and msg.offers.length">
+                                            <t t-foreach="msg.offers" t-as="off" t-key="off.id">
+                                                <div class="jt-chat-offer-card" t-on-click="() => this.openOfferForm(off.id)">
+                                                    <div>
+                                                        <div class="jt-co-title" t-esc="off.name"/>
+                                                        <div class="jt-co-meta">
+                                                            <t t-esc="off.company_name"/> • <t t-esc="off.location"/>
+                                                        </div>
+                                                    </div>
+                                                    <span class="jt-co-score"><t t-esc="off.match_score"/>%</span>
+                                                </div>
+                                            </t>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                            <div class="jt-msg-row jt-msg-bot" t-if="state.chatSending">
+                                <div class="jt-msg-bubble jt-typing">
+                                    <i class="fa fa-circle-o-notch fa-spin me-2"/> Thinking...
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- STARTER PROMPT CHIPS -->
+                        <div class="jt-chat-chips">
+                            <t t-foreach="quickPrompts" t-as="qp" t-key="qp">
+                                <button class="jt-chat-chip" t-on-click="() => this.sendChatMessage(qp)" t-esc="qp"/>
+                            </t>
+                        </div>
+
+                        <!-- INPUT -->
+                        <div class="jt-chat-input-bar">
+                            <input type="text"
+                                   class="jt-chat-input"
+                                   placeholder="Ask about Sfax jobs, pipeline, or cover letter..."
+                                   t-model="state.chatInput"
+                                   t-on-keydown="(ev) => this.onChatKeydown(ev)"/>
+                            <button class="jt-chat-send" t-on-click="() => this.sendChatMessage()" t-att-disabled="state.chatSending">
+                                <i class="fa fa-paper-plane"/>
+                            </button>
+                        </div>
+                    </div>
+                </t>
+
+                <button class="jt-chat-launcher" t-on-click="() => this.toggleChat()">
+                    <i t-attf-class="fa #{state.chatOpen ? 'fa-chevron-down' : 'fa-comments'} me-2"/>
+                    <t t-if="state.chatOpen">Hide Assistant</t>
+                    <t t-else="">Ask JobTracker</t>
+                </button>
             </div>
         </div>
     </t>

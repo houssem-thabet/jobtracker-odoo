@@ -261,3 +261,29 @@ class TestJobTracker(TransactionCase):
         self.assertIn("tunisia_offers", dash)
         self.assertIn("sfax_offers", dash)
         self.assertIn("country_breakdown", dash)
+
+    def test_10_homepage_hybrid_chatbot(self):
+        # Built-in fallback works with no API key
+        cfg = self.Profile.save_chatbot_config(provider="groq", api_key="", model="")
+        self.assertFalse(cfg["has_api_key"])
+
+        res_jobs = self.Profile.ask_homepage_chatbot("Best jobs in Sfax")
+        self.assertIn("reply", res_jobs)
+        self.assertEqual(res_jobs["mode"], "Smart Local")
+
+        res_pipe = self.Profile.ask_homepage_chatbot("What is my pipeline status?")
+        self.assertIn("Pipeline", res_pipe["reply"])
+
+        res_cover = self.Profile.ask_homepage_chatbot("Draft a cover letter")
+        self.assertIn("Subject:", res_cover["reply"])
+
+        # Mocked Groq external LLM response
+        self.Profile.save_chatbot_config(provider="groq", api_key="test-key-123", model="llama-3.3-70b-versatile")
+        mock_resp = MagicMock(status_code=200)
+        mock_resp.json.return_value = {
+            "choices": [{"message": {"content": "Top Sfax match is UNITYLINK at 85%."}}]
+        }
+        with patch("odoo.addons.job_tracker.models.candidate_profile.requests.post", return_value=mock_resp):
+            res_llm = self.Profile.ask_homepage_chatbot("Recommend a Sfax role")
+        self.assertIn("UNITYLINK", res_llm["reply"])
+        self.assertIn("Groq", res_llm["mode"])
