@@ -8,7 +8,7 @@
                 <field name="name"/>
                 <field name="email"/>
                 <field name="target_keywords"/>
-                <field name="preferred_work_mode"/>
+                <field name="preferred_work_mode" widget="badge"/>
                 <field name="preferred_contract"/>
                 <field name="min_match_score"/>
                 <field name="is_primary" widget="boolean_toggle"/>
@@ -27,45 +27,63 @@
                     <button name="action_fetch_matching_jobs"
                             string="Fetch Matching Jobs Now"
                             type="object"
+                            icon="fa-search"
                             class="btn-primary"/>
+                    <button name="action_view_offers"
+                            string="Browse Matched Offers"
+                            type="object"
+                            icon="fa-briefcase"
+                            class="btn-secondary"/>
                 </header>
                 <sheet>
+                    <div class="jt-hero">
+                        <h2>JobTracker Smart Profile</h2>
+                        <p>Set your skills, target roles, and preferences. JobTracker automatically discovers, scores (0-100%), and prepares application demands for you.</p>
+                    </div>
+
                     <div class="oe_button_box" name="button_box">
                         <button name="action_view_offers" type="object" class="oe_stat_button" icon="fa-briefcase">
-                            <field name="offer_count" widget="statinfo" string="Offers"/>
+                            <field name="offer_count" widget="statinfo" string="Matched Offers"/>
                         </button>
                         <button name="action_view_applications" type="object" class="oe_stat_button" icon="fa-paper-plane">
                             <field name="application_count" widget="statinfo" string="Demands"/>
                         </button>
                     </div>
+
+                    <field name="avatar" widget="image" class="oe_avatar"/>
                     <div class="oe_title">
+                        <label for="name" string="Candidate Name"/>
                         <h1>
                             <field name="name" placeholder="Your Full Name"/>
                         </h1>
                     </div>
+
                     <group>
                         <group string="Contact &amp; Links">
-                            <field name="email"/>
-                            <field name="phone"/>
+                            <field name="email" widget="email"/>
+                            <field name="phone" widget="phone"/>
                             <field name="city"/>
                             <field name="country"/>
                             <field name="linkedin_url" widget="url"/>
                             <field name="portfolio_url" widget="url"/>
-                            <field name="is_primary"/>
+                            <field name="is_primary" widget="boolean_toggle"/>
                         </group>
                         <group string="Job Search Preferences">
                             <field name="target_keywords" placeholder="Python, Odoo, Java, Docker..."/>
                             <field name="skill_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
-                            <field name="preferred_work_mode"/>
+                            <field name="preferred_work_mode" widget="radio" options="{'horizontal': true}"/>
                             <field name="preferred_contract"/>
                             <field name="min_salary"/>
                             <field name="min_match_score"/>
-                            <field name="auto_create_demand"/>
-                            <field name="auto_send_demand" invisible="not auto_create_demand"/>
+                            <field name="auto_create_demand" widget="boolean_toggle"/>
+                            <field name="auto_send_demand" widget="boolean_toggle" invisible="not auto_create_demand"/>
                         </group>
                     </group>
                     <notebook>
                         <page string="Resume / CV &amp; Bio">
+                            <div class="jt-section-banner">
+                                Upload your PDF resume below. It will be automatically attached whenever you send an application demand email.
+                            </div>
                             <group>
                                 <field name="cv_file" filename="cv_filename"/>
                                 <field name="cv_filename" invisible="1"/>
@@ -78,7 +96,7 @@
                             </group>
                             <p class="text-muted">
                                 Remotive and Arbeitnow work automatically with zero API key.
-                                Add an optional RapidAPI JSearch key here if you also want live LinkedIn/Indeed search results.
+                                Add an optional RapidAPI JSearch key here to also pull live LinkedIn/Indeed search results.
                             </p>
                         </page>
                     </notebook>

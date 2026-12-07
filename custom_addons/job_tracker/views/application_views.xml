@@ -7,21 +7,41 @@
             <kanban default_group_by="state" class="o_kanban_small_column">
                 <field name="name"/>
                 <field name="company_name"/>
+                <field name="company_email"/>
                 <field name="match_score"/>
                 <field name="state"/>
                 <field name="applied_date"/>
+                <field name="activity_ids"/>
+                <field name="activity_state"/>
                 <templates>
                     <t t-name="kanban-box">
-                        <div class="oe_kanban_global_click">
-                            <div class="oe_kanban_details">
-                                <strong class="o_kanban_record_title">
-                                    <field name="name"/>
-                                </strong>
-                                <div>
-                                    <span>Match: <strong><field name="match_score"/>%</strong></span>
-                                </div>
-                                <div class="text-muted" t-if="record.applied_date.raw_value">
-                                    Sent: <field name="applied_date"/>
+                        <div t-attf-class="oe_kanban_global_click jt-card #{record.match_score.raw_value &gt;= 70 ? 'jt-card-high' : (record.match_score.raw_value &gt;= 45 ? 'jt-card-mid' : 'jt-card-low')}">
+                            <div class="d-flex justify-content-between align-items-start mb-1">
+                                <span class="jt-company">
+                                    <i class="fa fa-building-o me-1"/> <field name="company_name"/>
+                                </span>
+                                <span t-attf-class="jt-pill #{record.match_score.raw_value &gt;= 70 ? 'jt-pill-teal' : (record.match_score.raw_value &gt;= 45 ? 'jt-pill-indigo' : 'jt-pill-amber')}">
+                                    <field name="match_score"/>%
+                                </span>
+                            </div>
+
+                            <strong class="jt-card-title">
+                                <field name="name"/>
+                            </strong>
+
+                            <div class="jt-meta-row" t-if="record.company_email.raw_value">
+                                <i class="fa fa-envelope-o me-1"/> <field name="company_email"/>
+                            </div>
+
+                            <div class="jt-card-footer">
+                                <span class="text-muted small" t-if="record.applied_date.raw_value">
+                                    <i class="fa fa-paper-plane me-1"/> <field name="applied_date"/>
+                                </span>
+                                <span class="text-muted small" t-else="">
+                                    <i class="fa fa-pencil me-1"/> Draft ready
+                                </span>
+                                <div class="oe_kanban_bottom_right">
+                                    <field name="activity_ids" widget="kanban_activity"/>
                                 </div>
                             </div>
                         </div>
@@ -37,18 +57,23 @@
         <field name="arch" type="xml">
             <tree string="Application Demands"
                   decoration-success="state == 'offer'"
-                  decoration-info="state == 'sent' or state == 'interview'"
+                  decoration-info="state in ('sent', 'interview')"
                   decoration-muted="state == 'rejected'">
                 <field name="name"/>
                 <field name="profile_id"/>
                 <field name="company_name"/>
                 <field name="company_email"/>
                 <field name="match_score" widget="progressbar"/>
-                <field name="state" widget="badge"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'offer'"
+                       decoration-info="state in ('sent', 'interview')"
+                       decoration-warning="state == 'draft'"
+                       decoration-danger="state == 'rejected'"/>
                 <field name="applied_date"/>
                 <button name="action_send_demand"
                         string="Send Email"
                         type="object"
+                        icon="fa-paper-plane"
                         class="btn-primary"
                         invisible="state not in ('matched', 'draft')"/>
             </tree>
@@ -64,16 +89,19 @@
                     <button name="action_send_demand"
                             string="Send Application Email"
                             type="object"
+                            icon="fa-paper-plane"
                             class="btn-primary"
                             invisible="state not in ('matched', 'draft')"/>
                     <button name="action_mark_interview"
                             string="Mark Interview"
                             type="object"
+                            icon="fa-calendar-check-o"
                             class="btn-secondary"
                             invisible="state != 'sent'"/>
                     <button name="action_mark_offer"
                             string="Offer Received"
                             type="object"
+                            icon="fa-trophy"
                             class="btn-success"
                             invisible="state not in ('sent', 'interview')"/>
                     <button name="action_mark_rejected"
@@ -88,6 +116,7 @@
                 </header>
                 <sheet>
                     <div class="oe_title">
+                        <label for="name" string="Application Demand"/>
                         <h1><field name="name"/></h1>
                     </div>
                     <group>
@@ -95,10 +124,10 @@
                             <field name="profile_id"/>
                             <field name="offer_id"/>
                             <field name="company_name"/>
-                            <field name="company_email" placeholder="hr@company.com"/>
+                            <field name="company_email" widget="email" placeholder="hr@company.com"/>
                             <field name="job_url" widget="url"/>
                         </group>
-                        <group string="Tracking">
+                        <group string="Tracking &amp; Match">
                             <field name="match_score" widget="progressbar"/>
                             <field name="applied_date"/>
                             <field name="interview_date"/>

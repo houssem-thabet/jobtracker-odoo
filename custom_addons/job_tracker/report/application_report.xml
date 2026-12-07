@@ -15,13 +15,24 @@
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="doc">
                 <t t-call="web.external_layout">
-                    <div class="page">
-                        <h2 style="color: #4338CA; border-bottom: 2px solid #4338CA; padding-bottom: 6px;">
-                            Job Application &amp; Cover Letter
-                        </h2>
-                        <div class="row mt-3 mb-3">
-                            <div class="col-6">
-                                <strong>Candidate:</strong> <span t-field="doc.profile_id.name"/><br/>
+                    <div class="page" style="font-family: Arial, sans-serif; color: #1E293B;">
+                        <div style="background-color: #4338CA; color: #FFFFFF; padding: 18px 22px; border-radius: 8px; margin-bottom: 18px;">
+                            <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #C7D2FE;">
+                                Candidate Application Dossier
+                            </div>
+                            <h2 style="margin: 4px 0 2px 0; color: #FFFFFF; font-size: 22px;">
+                                <span t-field="doc.offer_id.name"/>
+                            </h2>
+                            <div style="font-size: 14px; color: #E0E7FF;">
+                                <span t-field="doc.offer_id.company_name"/>
+                                <t t-if="doc.offer_id.location"> • <span t-field="doc.offer_id.location"/></t>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-6" style="background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 6px; padding: 12px;">
+                                <div style="font-weight: bold; color: #4338CA; margin-bottom: 6px;">Candidate Profile</div>
+                                <strong>Name:</strong> <span t-field="doc.profile_id.name"/><br/>
                                 <strong>Email:</strong> <span t-field="doc.profile_id.email"/><br/>
                                 <t t-if="doc.profile_id.phone">
                                     <strong>Phone:</strong> <span t-field="doc.profile_id.phone"/><br/>
@@ -33,22 +44,34 @@
                                     <strong>LinkedIn:</strong> <span t-field="doc.profile_id.linkedin_url"/><br/>
                                 </t>
                             </div>
-                            <div class="col-6 text-end">
+                            <div class="col-6" style="background: #F0FDFA; border: 1px solid #99F6E4; border-radius: 6px; padding: 12px;">
+                                <div style="font-weight: bold; color: #0F766E; margin-bottom: 6px;">Position &amp; Compatibility</div>
                                 <strong>Company:</strong> <span t-field="doc.offer_id.company_name"/><br/>
-                                <strong>Position:</strong> <span t-field="doc.offer_id.name"/><br/>
                                 <strong>Work Mode:</strong> <span t-field="doc.offer_id.work_mode"/><br/>
-                                <strong>Match Score:</strong> <span t-field="doc.match_score"/>%<br/>
+                                <strong>Contract:</strong> <span t-field="doc.offer_id.contract_type"/><br/>
+                                <strong>Match Score:</strong>
+                                <span style="display: inline-block; background: #0D9488; color: #FFFFFF; padding: 1px 8px; border-radius: 10px; font-weight: bold;">
+                                    <span t-field="doc.match_score"/>%
+                                </span>
                             </div>
                         </div>
 
-                        <h4 class="mt-4" style="color: #0D9488;">Matched Technical Skills</h4>
-                        <p>
-                            <span t-esc="doc.offer_id.matched_keywords or doc.profile_id.target_keywords"/>
-                        </p>
+                        <div style="margin-bottom: 16px;">
+                            <h4 style="color: #0F766E; border-bottom: 2px solid #99F6E4; padding-bottom: 4px;">
+                                Matched Technical Skills
+                            </h4>
+                            <p style="background: #EEF2FF; padding: 8px 12px; border-radius: 6px; color: #3730A3; font-weight: bold;">
+                                <span t-esc="doc.offer_id.matched_keywords or doc.profile_id.target_keywords"/>
+                            </p>
+                        </div>
 
-                        <h4 class="mt-4" style="color: #0D9488;">Motivation &amp; Demand Letter</h4>
-                        <div style="white-space: pre-line; line-height: 1.6; border: 1px solid #CBD5E1; padding: 14px; border-radius: 6px;">
-                            <t t-esc="doc.cover_letter or doc.profile_id.summary"/>
+                        <div>
+                            <h4 style="color: #4338CA; border-bottom: 2px solid #C7D2FE; padding-bottom: 4px;">
+                                Motivation &amp; Demand Letter
+                            </h4>
+                            <div style="white-space: pre-line; line-height: 1.65; border: 1px solid #CBD5E1; background: #FFFFFF; padding: 14px; border-radius: 6px;">
+                                <t t-esc="doc.cover_letter or doc.profile_id.summary"/>
+                            </div>
                         </div>
                     </div>
                 </t>

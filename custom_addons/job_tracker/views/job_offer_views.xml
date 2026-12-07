@@ -9,7 +9,8 @@
                 <field name="company_name"/>
                 <field name="tags_text"/>
                 <field name="location"/>
-                <filter string="High Match (&gt;= 60%)" name="high_match" domain="[('match_score', '&gt;=', 60.0)]"/>
+                <filter string="Top Matches (&gt;= 70%)" name="top_match" domain="[('match_score', '&gt;=', 70.0)]"/>
+                <filter string="Good Matches (&gt;= 45%)" name="good_match" domain="[('match_score', '&gt;=', 45.0)]"/>
                 <filter string="Remote" name="remote" domain="[('work_mode', '=', 'remote')]"/>
                 <filter string="Not Applied Yet" name="not_applied" domain="[('application_ids', '=', False)]"/>
                 <group expand="0" string="Group By">
@@ -18,6 +19,67 @@
                     <filter string="Contract" name="grp_contract" context="{'group_by': 'contract_type'}"/>
                 </group>
             </search>
+        </field>
+    </record>
+
+    <record id="view_job_offer_kanban" model="ir.ui.view">
+        <field name="name">job.offer.kanban</field>
+        <field name="model">job.offer</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile">
+                <field name="name"/>
+                <field name="company_name"/>
+                <field name="location"/>
+                <field name="work_mode"/>
+                <field name="contract_type"/>
+                <field name="source"/>
+                <field name="match_score"/>
+                <field name="matched_keywords"/>
+                <field name="is_applied"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="oe_kanban_global_click jt-card #{record.match_score.raw_value &gt;= 70 ? 'jt-card-high' : (record.match_score.raw_value &gt;= 45 ? 'jt-card-mid' : 'jt-card-low')}">
+                            <div class="d-flex justify-content-between align-items-start mb-1">
+                                <span class="jt-company">
+                                    <i class="fa fa-building-o me-1"/> <field name="company_name"/>
+                                </span>
+                                <span t-attf-class="jt-pill #{record.match_score.raw_value &gt;= 70 ? 'jt-pill-teal' : (record.match_score.raw_value &gt;= 45 ? 'jt-pill-indigo' : 'jt-pill-amber')}">
+                                    <field name="match_score"/>% Match
+                                </span>
+                            </div>
+
+                            <strong class="jt-card-title">
+                                <field name="name"/>
+                            </strong>
+
+                            <div class="jt-meta-row">
+                                <i class="fa fa-map-marker me-1"/> <field name="location"/>
+                                <span class="mx-1">•</span>
+                                <field name="work_mode"/>
+                                <span class="mx-1">•</span>
+                                <span class="jt-pill jt-pill-indigo"><field name="source"/></span>
+                            </div>
+
+                            <div class="jt-keywords" t-if="record.matched_keywords.raw_value">
+                                <i class="fa fa-tags me-1 text-primary"/> <field name="matched_keywords"/>
+                            </div>
+
+                            <div class="jt-card-footer">
+                                <span t-if="record.is_applied.raw_value" class="jt-pill jt-pill-teal">
+                                    <i class="fa fa-check me-1"/> Demand Created
+                                </span>
+                                <span t-else="" class="text-muted small">Not applied yet</span>
+
+                                <button name="action_quick_apply"
+                                        type="object"
+                                        class="btn btn-sm btn-primary">
+                                    <i class="fa fa-paper-plane me-1"/> Quick Apply
+                                </button>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
         </field>
     </record>
 
@@ -52,6 +114,7 @@
                     <button name="action_quick_apply"
                             string="Quick Apply / Send Demand"
                             type="object"
+                            icon="fa-paper-plane"
                             class="btn-primary"/>
                     <button name="action_create_demand"
                             string="Create Draft Demand"
@@ -60,10 +123,12 @@
                     <button name="action_recompute_score"
                             string="Recompute Match Score"
                             type="object"
+                            icon="fa-refresh"
                             class="btn-secondary"/>
                 </header>
                 <sheet>
                     <div class="oe_title">
+                        <label for="name" string="Role Title"/>
                         <h1>
                             <field name="name" placeholder="Job Title (e.g. Odoo Python Developer)"/>
                         </h1>
@@ -71,12 +136,12 @@
                     <group>
                         <group string="Company &amp; Offer Details">
                             <field name="company_name"/>
-                            <field name="company_email" placeholder="hr@company.com"/>
+                            <field name="company_email" widget="email" placeholder="hr@company.com"/>
                             <field name="location"/>
                             <field name="work_mode"/>
                             <field name="contract_type"/>
                             <field name="salary_info"/>
-                            <field name="source"/>
+                            <field name="source" widget="badge"/>
                             <field name="job_url" widget="url"/>
                         </group>
                         <group string="Profile Matching">
@@ -96,7 +161,7 @@
                             <field name="application_ids" readonly="1">
                                 <tree>
                                     <field name="name"/>
-                                    <field name="state"/>
+                                    <field name="state" widget="badge"/>
                                     <field name="applied_date"/>
                                 </tree>
                             </field>
@@ -110,6 +175,6 @@
     <record id="action_job_offer" model="ir.actions.act_window">
         <field name="name">Job Offers</field>
         <field name="res_model">job.offer</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">kanban,tree,form</field>
     </record>
 </odoo>

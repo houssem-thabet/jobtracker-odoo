@@ -20,6 +20,7 @@ class JobProfile(models.Model):
     _order = "is_primary desc, id desc"
 
     name = fields.Char(string="Full Name", required=True)
+    avatar = fields.Image(string="Photo", max_width=256, max_height=256)
     active = fields.Boolean(default=True)
     is_primary = fields.Boolean(
         string="Primary Profile",
